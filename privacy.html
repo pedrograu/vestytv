@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vesty · Privacy policy</title>
+<meta name="description" content="What Vesty, the ad-free home screen for Android TV, keeps on your TV and what it sends, and to whom.">
+<meta name="theme-color" content="#0e1116">
+<style>
+  :root { --bg: #0e1116; --text: #f3f5f8; --soft: #d5dae1; --muted: #9aa4b2; --line: rgba(255, 255, 255, .08); --accent: #f25f5c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--soft); font: 17px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  main { width: min(760px, 100% - 48px); margin: 0 auto; padding: 56px 0 80px; }
+  a { color: var(--text); }
+  h1 { color: var(--text); font-size: 38px; letter-spacing: -.02em; margin: 24px 0 4px; }
+  h2 { color: var(--text); font-size: 22px; letter-spacing: -.01em; margin: 40px 0 8px; }
+  .updated { color: var(--muted); margin: 0 0 28px; }
+  .back { color: var(--muted); text-decoration: none; font-size: 15px; }
+  .back:hover { color: var(--text); }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  th { color: var(--text); font-weight: 600; }
+  ul { padding-left: 22px; }
+  li { margin: 6px 0; }
+  strong { color: var(--text); }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">← Vesty</a>
+  <h1>Privacy policy</h1>
+  <p class="updated">Last updated: 8 December 2026</p>
+
+  <p>Vesty is a home screen for Android TV and Google TV. It has no ads, no
+  analytics, no crash reporting and no account of its own. Its developer receives no data from
+  it: Vesty talks only to the services listed below, and everything else stays on your TV.</p>
+
+  <h2>What Vesty keeps on your TV</h2>
+  <ul>
+    <li><strong>Your Plex sign-in token</strong>, encrypted with a key in the Android Keystore.
+      Vesty never asks for your Plex password: you sign in with a code at plex.tv/link.</li>
+    <li><strong>Which Plex server you use</strong>, and which of its libraries you hide.</li>
+    <li><strong>A copy of what Vesty shows</strong>: the titles in your rows and libraries, and
+      their artwork, so the home screen works while your server is slow or offline.</li>
+    <li><strong>How often you open each app</strong>, to put your most used apps first.</li>
+    <li><strong>The weather place</strong> you chose or that was guessed, and the last forecast.</li>
+    <li><strong>A random identifier</strong> for this install, which Plex asks every app for.</li>
+  </ul>
+  <p>None of this is backed up off the TV. Signing out deletes the token, the copy of your
+  library and the artwork. Uninstalling Vesty deletes everything.</p>
+
+  <h2>What Vesty sends, and to whom</h2>
+  <p>Always over HTTPS.</p>
+  <table>
+    <tr><th>Service</th><th>What it gets</th><th>Why</th></tr>
+    <tr><td>plex.tv</td><td>The sign-in code, the install's random identifier, the app's name and version, and your TV's model name; then your token</td><td>To sign you in and find your Plex servers</td></tr>
+    <tr><td>Your own Plex server</td><td>Your token (in a request header, never in a link) and requests for your library; a title marked watched or unwatched when you choose that</td><td>To show your library and play titles in the Plex app</td></tr>
+    <tr><td>ipapi.co</td><td>Your TV's IP address, from which it guesses your city. Not used if you set a place yourself</td><td>To pick a place for the weather</td></tr>
+    <tr><td>Open-Meteo</td><td>The coordinates of the weather place, and the place names you search for</td><td>To show the forecast</td></tr>
+  </table>
+  <p>These services handle what they receive under their own privacy policies. You can revoke
+  Vesty's access to your Plex account at any time at plex.tv → Account → Authorized Devices.</p>
+
+  <h2>The accessibility service</h2>
+  <p>Vesty includes an accessibility service, Vesty Home button, so that Home on the remote opens
+  Vesty. Vesty asks for your agreement before you turn it on. It receives the remote's button
+  presses. It acts on Home (a long press opens the TV's side panel), and while Vesty's loading
+  screen shows over the player app as a title starts, the remote's buttons go to that screen. It
+  also sees when the TV's own Home screen opens, to show Vesty instead. It doesn't read what is
+  on screen, and keeps and sends none of what it receives. You can turn it off at any time in
+  Settings → Accessibility.</p>
+
+  <h2>Children</h2>
+  <p>Vesty isn't directed at children and doesn't knowingly collect data from anyone.</p>
+
+  <h2>Changes and contact</h2>
+  <p>Changes to this policy are published on this page, with a new date above. Questions:
+  <a href="mailto:pedrograudev@gmail.com">pedrograudev@gmail.com</a>.</p>
+</main>
+</body>
+</html>
