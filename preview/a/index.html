@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vesty · Your Plex library, as your home screen</title>
+<meta name="description" content="Vesty is an ad-free home screen for Android TV and Google TV, built around your Plex library.">
+<meta name="theme-color" content="#0b0d10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%230e1116'/%3E%3Cpath d='M12.5 12h7l4.5 15.5L28.5 12h7l-8 24h-7z' fill='%23f25f5c'/%3E%3C/svg%3E">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; -webkit-font-smoothing: antialiased; }
+img, picture { display: block; }
+img { width: 100%; height: auto; }
+h1, h2, h3, p, ul, figure { margin: 0; padding: 0; }
+h1, h2 { text-wrap: balance; }
+a { color: inherit; }
+
+:root { --ring: #fff; --soft: #c9cdd3; }
+html { background: #0b0d10; }
+body { color: #fff; font: 400 17px/1.5 Roboto, "Segoe UI", system-ui, sans-serif; min-height: 100svh; display: flex; flex-direction: column; position: relative; isolation: isolate; overflow-x: clip; }
+.tints { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.tints i { position: absolute; inset: -4%; background-size: cover; background-position: center; opacity: 0; transition: opacity .7s ease; }
+.tints i.on { opacity: 1; }
+.tints::after { content: ""; position: absolute; inset: 0; background: rgba(9, 11, 14, .62); }
+header, main, footer { width: 100%; max-width: 1720px; margin-inline: auto; padding-inline: clamp(20px, 4.4vw, 84px); }
+header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 20px; }
+.logo { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: 19px; }
+.status { font-size: 15px; color: var(--soft); text-align: right; }
+main { flex: 1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); grid-template-rows: 1fr auto; column-gap: clamp(32px, 4vw, 72px); row-gap: clamp(22px, 3.4vh, 40px); align-items: center; }
+h1 { font-weight: 500; font-size: clamp(34px, 3.7vw, 64px); line-height: 1.1; letter-spacing: -.02em; }
+.intro p { margin-top: 18px; color: var(--soft); max-width: 34ch; font-size: clamp(17px, 1.3vw, 21px); }
+.btn { display: inline-flex; align-items: center; min-height: 50px; margin-top: 26px; padding: 0 26px; border-radius: 25px; background: #fff; color: #111418; font-weight: 600; text-decoration: none; transition: transform .2s ease; }
+.btn:hover { transform: scale(1.04); }
+.screen { position: relative; border-radius: 14px; overflow: hidden; background: #14171c; box-shadow: 0 24px 60px -30px #000; aspect-ratio: 16 / 9; }
+.screen .panel { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s .45s; }
+.screen .panel.on { opacity: 1; visibility: visible; transition: opacity .45s ease; }
+.panel img { height: 100%; object-fit: cover; object-position: left top; }
+.picker { grid-column: 1 / -1; min-width: 0; }
+.say { min-height: 1.5em; margin-bottom: 14px; font-size: 18px; }
+.row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.card { appearance: none; position: relative; border: 0; padding: 0; border-radius: 10px; overflow: hidden; background: #14171c; color: #fff; font: inherit; cursor: pointer; aspect-ratio: 16 / 7; text-align: left; transition: transform .22s ease, box-shadow .22s ease; }
+.card img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: left 60%; opacity: .75; }
+.card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 25%, rgba(0, 0, 0, .88)); }
+.card span { position: absolute; left: 14px; right: 8px; bottom: 9px; z-index: 1; font-weight: 500; font-size: 16px; }
+.card[aria-selected="true"] { box-shadow: 0 0 0 3px var(--ring); transform: scale(1.035); }
+.card[aria-selected="true"] img { opacity: 1; }
+a:focus-visible, .card:focus-visible { outline: 3px solid #ff8a73; outline-offset: 5px; border-radius: 10px; }
+.btn:focus-visible { border-radius: 25px; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 28px; padding-block: 18px; font-size: 14px; color: var(--soft); }
+footer nav { display: flex; gap: 24px; }
+footer a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 899px) {
+  main { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; align-content: start; row-gap: 24px; padding-top: 8px; }
+  h1 { font-size: clamp(34px, 7vw, 54px); }
+  .intro p { margin-top: 12px; }
+  .btn { margin-top: 18px; }
+  .picker { margin-inline: calc(-1 * clamp(20px, 4.4vw, 84px)); }
+  .say { padding-inline: clamp(20px, 4.4vw, 84px); min-height: 3em; margin-bottom: 8px; }
+  .row { display: flex; gap: 14px; overflow-x: auto; padding: 8px clamp(20px, 4.4vw, 84px) 14px; scroll-padding-inline: 24px; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .row::-webkit-scrollbar { display: none; }
+  .card { flex: 0 0 148px; aspect-ratio: 16 / 9; scroll-snap-align: start; }
+}
+@media (max-width: 599px) { .screen { aspect-ratio: 4 / 3; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } .btn:hover { transform: none; } }
+</style>
+</head>
+<body>
+<div class="tints" aria-hidden="true"><i class="on" style="background-image:url(../images/home-tint.webp)"></i><i style="background-image:url(../images/apps-tint.webp)"></i><i style="background-image:url(../images/show-tint.webp)"></i><i style="background-image:url(../images/all-tint.webp)"></i><i style="background-image:url(../images/weather-tint.webp)"></i></div>
+<header>
+  <span class="logo"><svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#0e1116"/><path d="M12.5 12h7l4.5 15.5L28.5 12h7l-8 24h-7z" fill="#f25f5c"/></svg>Vesty</span>
+  <span class="status">Coming soon to Google&nbsp;Play</span>
+</header>
+<main>
+  <div class="intro">
+    <h1>Your Plex library, as your home screen.</h1>
+    <p>Vesty is an ad-free home screen for Android TV and Google TV.</p>
+    <a class="btn" href="mailto:pedrograudev@gmail.com?subject=Vesty%20closed%20test">Ask to join the test</a>
+  </div>
+  <div class="screen">
+      <div class="panel on" role="tabpanel" id="p-home" aria-labelledby="t-home"><picture><source media="(max-width: 599px)" srcset="../images/home-close-720.webp 720w, ../images/home-close-1200.webp 1200w" sizes="92vw"><img src="../images/home-1280.webp" srcset="../images/home-640.webp 640w, ../images/home-1280.webp 1280w, ../images/home-1920.webp 1920w" sizes="(max-width: 899px) 92vw, 58vw" width="1280" height="720" alt="Vesty's home screen: the details of the focused episode over its artwork, above the Continue Watching and Recently Added rows" fetchpriority="high"></picture></div>
+      <div class="panel" role="tabpanel" id="p-apps" aria-labelledby="t-apps"><picture><source media="(max-width: 599px)" srcset="../images/apps-close-720.webp 720w, ../images/apps-close-1200.webp 1200w" sizes="92vw"><img src="../images/apps-1280.webp" srcset="../images/apps-640.webp 640w, ../images/apps-1280.webp 1280w" sizes="(max-width: 899px) 92vw, 58vw" width="1280" height="720" alt="The most used apps in a column on the left, with the home screen moved aside" loading="lazy"></picture></div>
+      <div class="panel" role="tabpanel" id="p-show" aria-labelledby="t-show"><picture><source media="(max-width: 599px)" srcset="../images/show-close-720.webp 720w, ../images/show-close-1200.webp 1200w" sizes="92vw"><img src="../images/show-1280.webp" srcset="../images/show-640.webp 640w, ../images/show-1280.webp 1280w" sizes="(max-width: 899px) 92vw, 58vw" width="1280" height="720" alt="A show page with a Resume button and its episodes" loading="lazy"></picture></div>
+      <div class="panel" role="tabpanel" id="p-all" aria-labelledby="t-all"><picture><source media="(max-width: 599px)" srcset="../images/all-close-720.webp 720w, ../images/all-close-1200.webp 1200w" sizes="92vw"><img src="../images/all-1280.webp" srcset="../images/all-640.webp 640w, ../images/all-1280.webp 1280w" sizes="(max-width: 899px) 92vw, 58vw" width="1280" height="720" alt="All movies as a wall of posters, with filters and an A to Z index" loading="lazy"></picture></div>
+      <div class="panel" role="tabpanel" id="p-weather" aria-labelledby="t-weather"><picture><source media="(max-width: 599px)" srcset="../images/weather-close-720.webp 720w, ../images/weather-close-1200.webp 1200w" sizes="92vw"><img src="../images/weather-1280.webp" srcset="../images/weather-640.webp 640w, ../images/weather-1280.webp 1280w" sizes="(max-width: 899px) 92vw, 58vw" width="1280" height="720" alt="The weather: today's temperature, an hourly curve and the next seven days" loading="lazy"></picture></div>
+  </div>
+  <div class="picker">
+    <p class="say" aria-live="polite">Continue Watching and Recently Added are there when the TV turns on.</p>
+    <div class="row" role="tablist" aria-label="Screens of Vesty">
+      <button class="card" role="tab" id="t-home" aria-controls="p-home" aria-selected="true" tabindex="0" data-say="Continue Watching and Recently Added are there when the TV turns on."><img src="../images/home-640.webp" width="640" height="360" alt=""><span>Home</span></button>
+      <button class="card" role="tab" id="t-apps" aria-controls="p-apps" aria-selected="false" tabindex="-1" data-say="Press Home and your most used apps slide in from the left."><img src="../images/apps-640.webp" width="640" height="360" alt=""><span>Your apps</span></button>
+      <button class="card" role="tab" id="t-show" aria-controls="p-show" aria-selected="false" tabindex="-1" data-say="One button resumes the next episode."><img src="../images/show-640.webp" width="640" height="360" alt=""><span>A show</span></button>
+      <button class="card" role="tab" id="t-all" aria-controls="p-all" aria-selected="false" tabindex="-1" data-say="Filter by decade or unwatched, or jump to a letter."><img src="../images/all-640.webp" width="640" height="360" alt=""><span>Every title</span></button>
+      <button class="card" role="tab" id="t-weather" aria-controls="p-weather" aria-selected="false" tabindex="-1" data-say="The week ahead, hour by hour, one press from the clock."><img src="../images/weather-640.webp" width="640" height="360" alt=""><span>The weather</span></button>
+    </div>
+  </div>
+</main>
+<footer>
+  <p>Needs Android 8.0 or newer, a Plex server and the Plex app. Not affiliated with Plex or Google. © 2026 pedrograu.</p>
+  <nav aria-label="Footer"><a href="../../privacy.html">Privacy</a><a href="mailto:pedrograudev@gmail.com">Contact</a><a href="../credits.html">Picture credits</a></nav>
+</footer>
+<script>
+  const cards = [...document.querySelectorAll(".card")];
+  const panels = document.querySelectorAll(".panel");
+  const tints = document.querySelectorAll(".tints i");
+  const say = document.querySelector(".say");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+  function show(index) {
+    cards.forEach((card, i) => {
+      card.setAttribute("aria-selected", i === index);
+      card.tabIndex = i === index ? 0 : -1;
+      panels[i].classList.toggle("on", i === index);
+      tints[i].classList.toggle("on", i === index);
+    });
+    say.textContent = cards[index].dataset.say;
+    const row = cards[index].parentElement;
+    row.scrollTo({ left: cards[index].offsetLeft - row.offsetLeft - 24, behavior: calm.matches ? "auto" : "smooth" });
+  }
+
+  cards.forEach((card, i) => {
+    card.addEventListener("click", () => show(i));
+    card.addEventListener("keydown", (e) => {
+      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: cards.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      const next = Math.max(0, Math.min(cards.length - 1, to));
+      show(next);
+      cards[next].focus({ preventScroll: true });
+    });
+  });
+</script>
+</body>
+</html>
