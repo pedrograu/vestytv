@@ -31,6 +31,19 @@
   table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
   th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
   th { color: var(--text); font-weight: 600; }
+  /* The table's roles are written out because browsers drop them when its display changes. */
+  @media (max-width: 600px) {
+    table, tbody, tr, td { display: block; }
+    table { position: relative; }
+    tr:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    tr + tr { padding: 18px 0; border-bottom: 1px solid var(--line); }
+    td { padding: 0; border: 0; overflow-wrap: anywhere; }
+    td:first-child { color: var(--text); font-size: 17px; font-weight: 600; line-height: 1.4; }
+    td + td { margin-top: 10px; }
+    td + td::before { display: block; color: var(--muted); font-size: 13px; }
+    td:nth-child(2)::before { content: "What it gets"; content: "What it gets" / ""; }
+    td:nth-child(3)::before { content: "Why"; content: "Why" / ""; }
+  }
   ul { padding-left: 22px; }
   li { margin: 6px 0; }
   strong { color: var(--text); }
@@ -72,14 +85,14 @@
   <h2>What Vesty sends, and to whom</h2>
   <p>Always over HTTPS, with one exception: a Seerr server whose address you typed and that only
   offers HTTP. Vesty warns you before it connects to one.</p>
-  <table>
-    <tr><th>Service</th><th>What it gets</th><th>Why</th></tr>
-    <tr><td>plex.tv</td><td>The sign-in code, the install's random identifiers, the app's name and version, and your TV's model name; then your token; and, if you switch to someone else in your Plex Home, their PIN if they have one, which Vesty doesn't keep</td><td>To sign you in, find your Plex servers, switch person and show your Plex Watchlist</td></tr>
-    <tr><td>Your own Plex server</td><td>Your token (in a request header, never in a link) and requests for your library; a title marked watched or unwatched when you choose that</td><td>To show your library and play titles in the Plex app</td></tr>
-    <tr><td>ipapi.co, only in version 0.3.31 and earlier</td><td>Your TV's IP address, from which it guesses your city. Not used if you set a place yourself</td><td>To pick a place for the weather</td></tr>
-    <tr><td>Open-Meteo</td><td>The coordinates of the weather place, the place names you search for and, until you choose a place, the city your TV's time zone is named after</td><td>To show the forecast</td></tr>
-    <tr><td>The Seerr server you connect, if any</td><td>A Plex sign-in made only for it, which you approve at plex.tv/link and Vesty sends once and doesn't keep; your TV's language; what you search for; the titles you open; the shows you watched in the last six months; the movies, shows and seasons you ask for; and the pictures shown</td><td>To show Discover, "More like this", what's coming up and titles you can ask for, with their pictures, which Seerr also provides, and to pass your requests to the server's owner</td></tr>
-    <tr><td>YouTube, only when you choose Trailer (from the version after 0.3.31)</td><td>Your TV's IP address and which trailer it plays, through YouTube's embedded player, which may also store its own cookies on the TV</td><td>To play the trailer</td></tr>
+  <table role="table">
+    <tr role="row"><th role="columnheader">Service</th><th role="columnheader">What it gets</th><th role="columnheader">Why</th></tr>
+    <tr role="row"><td role="rowheader">plex.tv</td><td role="cell">The sign-in code, the install's random identifiers, the app's name and version, and your TV's model name; then your token; and, if you switch to someone else in your Plex Home, their PIN if they have one, which Vesty doesn't keep</td><td role="cell">To sign you in, find your Plex servers, switch person and show your Plex Watchlist</td></tr>
+    <tr role="row"><td role="rowheader">Your own Plex server</td><td role="cell">Your token (in a request header, never in a link) and requests for your library; a title marked watched or unwatched when you choose that</td><td role="cell">To show your library and play titles in the Plex app</td></tr>
+    <tr role="row"><td role="rowheader">ipapi.co, only in version 0.3.31 and earlier</td><td role="cell">Your TV's IP address, from which it guesses your city. Not used if you set a place yourself</td><td role="cell">To pick a place for the weather</td></tr>
+    <tr role="row"><td role="rowheader">Open-Meteo</td><td role="cell">The coordinates of the weather place, the place names you search for and, until you choose a place, the city your TV's time zone is named after</td><td role="cell">To show the forecast</td></tr>
+    <tr role="row"><td role="rowheader">The Seerr server you connect, if any</td><td role="cell">A Plex sign-in made only for it, which you approve at plex.tv/link and Vesty sends once and doesn't keep; your TV's language; what you search for; the titles you open; the shows you watched in the last six months; the movies, shows and seasons you ask for; and the pictures shown</td><td role="cell">To show Discover, "More like this", what's coming up and titles you can ask for, with their pictures, which Seerr also provides, and to pass your requests to the server's owner</td></tr>
+    <tr role="row"><td role="rowheader">YouTube, only when you choose Trailer (from the version after 0.3.31)</td><td role="cell">Your TV's IP address and which trailer it plays, through YouTube's embedded player, which may also store its own cookies on the TV</td><td role="cell">To play the trailer</td></tr>
   </table>
   <p><strong>About Seerr.</strong> It is run by you or by your Plex server's owner, not by Vesty's
   developer. It keeps the Plex sign-in you give it, and its owner can see your Plex account name and
