@@ -29,7 +29,7 @@
   "description": "Vesty is an ad-free home screen for Android TV and Google TV. Your Plex library comes first, with Discover, your apps and the weather close by. No tracking.",
   "applicationCategory": "UtilitiesApplication",
   "applicationSubCategory": "Home screen for TV",
-  "operatingSystem": "Android TV, Google TV",
+  "operatingSystem": "Android TV or Google TV, Android 8.0 or newer",
   "softwareRequirements": "A Plex server and the Plex app",
   "featureList": [
     "Continue Watching, Recently Added and Plex Watchlist on the home screen",
@@ -124,6 +124,7 @@
   .bit { background: url(images/apps-bits.webp) calc(var(--bit) * -1 * var(--u)) 0 / calc(780 * var(--u)) auto no-repeat; }
   .pulse { opacity: 0; border: calc(4 * var(--u)) solid #fff; border-radius: calc(28 * var(--u)); }
   .count { overflow: hidden; }
+  .count i { display: block; aspect-ratio: 230 / 4550; background: url(images/weather-count.webp) 0 0 / 100% 100%; }
 
   .wait { opacity: 0; transform: translateY(24px); }
   .eased { transition: opacity .6s ease-out, transform .7s cubic-bezier(.2, .7, .2, 1); }
@@ -279,7 +280,7 @@
           <img class="at rest still" style="--x:0;--y:0;--w:1460;--h:870" src="images/apps-rest.webp" alt="">
           <div class="slide"><img class="at" style="--x:-112;--y:0;--w:1460;--h:870" src="images/apps-under.webp" alt=""><img class="at rest" style="--x:0;--y:0;--w:1460;--h:870" src="images/apps-rest.webp" alt=""></div>
           <i class="at pulse" style="--x:96;--y:42;--w:76;--h:76"></i>
-          <i class="at bit button" style="--x:96;--y:42;--w:76;--h:76;--bit:0"></i><i class="at bit icon" style="--x:89;--y:245;--w:90;--h:90;--bit:84"></i><i class="at bit icon" style="--x:98;--y:354;--w:72;--h:72;--bit:182"></i><i class="at bit icon" style="--x:98;--y:454;--w:72;--h:72;--bit:262"></i><i class="at bit icon" style="--x:98;--y:554;--w:72;--h:72;--bit:342"></i><i class="at bit icon" style="--x:98;--y:654;--w:72;--h:72;--bit:422"></i><i class="at bit icon" style="--x:98;--y:754;--w:72;--h:72;--bit:502"></i><i class="at bit label" style="--x:198;--y:261;--w:119;--h:58;--bit:582"></i>
+          <i class="at bit button" data-src="images/apps-bits.webp" style="--x:96;--y:42;--w:76;--h:76;--bit:0"></i><i class="at bit icon" style="--x:89;--y:245;--w:90;--h:90;--bit:84"></i><i class="at bit icon" style="--x:98;--y:354;--w:72;--h:72;--bit:182"></i><i class="at bit icon" style="--x:98;--y:454;--w:72;--h:72;--bit:262"></i><i class="at bit icon" style="--x:98;--y:554;--w:72;--h:72;--bit:342"></i><i class="at bit icon" style="--x:98;--y:654;--w:72;--h:72;--bit:422"></i><i class="at bit icon" style="--x:98;--y:754;--w:72;--h:72;--bit:502"></i><i class="at bit label" style="--x:198;--y:261;--w:119;--h:58;--bit:582"></i>
         </div></template>
       </div>
   </div>
@@ -299,7 +300,7 @@
         <template><div class="tv">
           <img class="at" style="--x:90;--y:120;--w:1200;--h:750" src="images/weather-plate.webp" alt="">
           <img class="at curve" style="--x:90;--y:120;--w:1200;--h:750" src="images/weather.webp" alt="">
-          <div class="at count" style="--x:360;--y:200;--w:230;--h:130"><img src="images/weather-count.webp" alt=""></div>
+          <div class="at count" style="--x:360;--y:200;--w:230;--h:130"><i data-src="images/weather-count.webp"></i></div>
         </div></template>
       </div>
   </div>
@@ -321,20 +322,20 @@
 <section id="privacy">
   <div class="wrap narrow">
     <h2>No ads. No sponsored rows. No tracking.</h2>
-    <p>Vesty has no analytics, and its developer receives no data. You sign in to Plex with a code, never your password. <a href="privacy.html">Privacy policy</a></p>
+    <p>Vesty has no analytics, and its developer receives no data. <a href="privacy.html">Privacy policy</a></p>
   </div>
 </section>
 
 <section id="install">
   <div class="wrap narrow">
     <h2>Set it up from your TV</h2>
-    <p>You need an Android TV or Google TV, a Plex server (yours or one shared with you) and the Plex app, which plays your titles.</p>
+    <p>You need an Android TV or Google TV, a Plex server (yours or one shared with you) and the Plex app.</p>
     <ol class="steps">
       <li><span><strong>Install Vesty from Google Play.</strong> Coming soon.</span></li>
       <li><span><strong>Open it, choose Plex and scan the QR code</strong>, or enter the code at plex.tv/link. No server yet? Try the demo.</span></li>
       <li><span><strong>Choose Set it up, then Agree</strong>, and turn on Vesty Home button in Accessibility. Now Home on the remote opens Vesty.</span></li>
     </ol>
-    <p><strong>Easy to undo.</strong> Uninstall Vesty in Settings → Apps and your TV's own home screen comes back.</p>
+    <p>Languages: English, Spanish, German, Portuguese (Brazil and Portugal) and Simplified Chinese.</p>
   </div>
 </section>
 
@@ -342,11 +343,13 @@
   <div class="wrap narrow">
     <h2>Questions</h2>
     <div>
-      <details><summary>Does Vesty remove the ads from my TV's own home screen?</summary><p>No, that screen doesn't change. Vesty opens instead when you press Home.</p></details>
-      <details><summary>How do I turn on Discover?</summary><p>Choose ⚙ → Discover and type the address of your Seerr. If someone else runs your Plex server, ask them for it.</p></details>
-      <details><summary>Why does Vesty use an accessibility service?</summary><p>So that Home on the remote opens Vesty. It doesn't read your screen and sends nothing. You can turn it off in Settings → Accessibility.</p></details>
+      <details><summary>Will it work on my TV?</summary><p>Any Android TV or Google TV, TV or streaming box, with Android 8.0 or newer.</p></details>
+      <details><summary>Do I give Vesty my Plex password?</summary><p>No. You sign in with a code at plex.tv/link, and titles play in the Plex app.</p></details>
+      <details><summary>Can I use a server a friend shares with me?</summary><p>Yes. Choose it in ⚙ → Media server → Server.</p></details>
+      <details><summary>Can I ask for a movie or show I don't have?</summary><p>Yes, if your server's owner runs Seerr. Add its address in ⚙ → Discover.</p></details>
       <details><summary>What does Vesty connect to?</summary><p>Only Plex, your own server and Open-Meteo, for the weather. If you use Seerr, also Seerr, TMDB for pictures and YouTube for trailers. More in the <a href="privacy.html">privacy policy</a>.</p></details>
-      <details><summary>Which languages is it in?</summary><p>English, Spanish, German, Portuguese (Brazil and Portugal) and Simplified Chinese.</p></details>
+      <details><summary>Can I go back to my old home screen?</summary><p>Yes. Uninstall Vesty and it comes straight back.</p></details>
+      <details><summary>Why does Vesty use an accessibility service?</summary><p>So that Home on the remote opens Vesty. It doesn't read your screen and sends nothing. You can turn it off in Settings → Accessibility.</p></details>
     </div>
   </div>
 </section>
@@ -373,19 +376,37 @@
     if (es.some((e) => e.isIntersecting)) { io.disconnect(); go(); }
   }, options).observe(el));
 
-  // Adds a frame's layers once they are loaded; not in plain sight, where the picture would jump.
-  async function layers(frame, always) {
+  // A frame's layers, once they are loaded.
+  async function layers(frame) {
     const copy = document.importNode($("template", frame).content, true), tv = $(".tv", copy);
-    await Promise.all($$("img", copy).map((i) => i.decode()));
-    if ($(".bit", copy)) await Object.assign(new Image(), { src: "images/apps-bits.webp" }).decode();
-    const box = frame.getBoundingClientRect();
-    if (!always && box.top < innerHeight * .8 && box.bottom > 0) throw 0;
-    frame.append(tv);
+    await Promise.all([...$$("img", copy), ...$$("[data-src]", copy).map((el) => Object.assign(new Image(), { src: el.dataset.src }))].map((i) => i.decode()));
     return tv;
   }
-  const near = async (id) => { const f = $(id); await seen(f, { rootMargin: "1000px 0px" }); return layers(f); };
-  const inView = (tv) => seen(tv, { threshold: .6 });
-  const done = (tv) => tv.animate({ opacity: [1, 0] }, { duration: 180, fill: "forwards" }).finished.then(() => tv.remove());
+
+  // Plays a frame's moves each time it comes into view: ready again once it has left the screen.
+  function replay(frame, tv, moves, delay) {
+    let turn = 0, ready = true, fade;
+    const rewind = () => { turn++; ready = true; fade?.cancel(); moves.forEach((m) => { m.pause(); m.currentTime = 0; }); };
+    const play = async () => {
+      const mine = ++turn;
+      ready = false;
+      await wait(delay);
+      if (mine !== turn) return;
+      moves.forEach((m) => m.play());
+      await Promise.all(moves.map((m) => m.finished));
+      if (mine === turn) fade = tv.animate({ opacity: [1, 0] }, { duration: 180, fill: "forwards" });
+    };
+    rewind();
+    const box = frame.getBoundingClientRect();
+    // Loaded with the picture already in sight: they fade in, so nothing jumps.
+    if (box.top < innerHeight && box.bottom > 0) tv.animate({ opacity: [0, 1] }, { duration: 200 });
+    frame.append(tv);
+    new IntersectionObserver((all) => {
+      const e = all[all.length - 1];
+      if (!e.isIntersecting) rewind();
+      else if (ready && (e.intersectionRatio >= .5 || e.intersectionRect.height >= innerHeight * .5)) play();
+    }, { threshold: [0, .15, .3, .5] }).observe(frame);
+  }
 
   // Pictures ease in, once.
   for (const el of $$("section .shot")) {
@@ -397,10 +418,13 @@
   // Hero: Right, Right, Left, Left along Continue Watching. The focused card and its row go first, then the artwork.
   const ROW = [0, 0, 248], ORDER = [1, 2, 1, 0];
   async function hero() {
-    const tv = await layers($("#hero-shot"), true), button = $(".pause"), glows = $$(".glow");
+    const frame = $("#hero-shot"), button = $(".pause"), glows = $$(".glow");
+    let step = 0, timer, paused = false, visible = false, since = 0, z = 1, run = () => {};
+    new IntersectionObserver((all) => { visible = all[all.length - 1].isIntersecting; since = performance.now(); run(); }, { threshold: .25 }).observe(frame);
+    const tv = await layers(frame);
     const arts = $$(".arts picture", tv), bands = $$(".bands picture", tv);
-    let step = 0, timer, paused = false, visible = false, z = 1;
     for (const all of [arts, bands]) all.forEach((el, i) => { el.style.opacity = i === 1 ? 1 : 0; });
+    frame.append(tv);
     const show = (all, i, from, timing) => {
       all[i].style.zIndex = ++z; all[i].style.opacity = 1;
       if (from) all[i].animate({ transform: [`translateX(${px(from)})`, "none"] }, { ...timing, duration: 300 });
@@ -415,19 +439,21 @@
       show(arts, now, 0, { duration: 550, delay: 450, easing: "ease-in-out" });
       setTimeout(() => glows.forEach((g, i) => g.classList.toggle("on", i === now)), 450);
     };
-    const run = () => {
-      clearInterval(timer);
-      if (!paused && visible && !document.hidden) timer = setInterval(go, 3600);
+    // The first change comes 1.5 s after the picture is seen, the next ones every 3.6 s.
+    run = () => {
+      clearTimeout(timer);
+      const next = (ms) => { timer = setTimeout(() => { go(); next(3600); }, ms); };
+      if (!paused && visible && !document.hidden) next(Math.max(300, 1500 - (performance.now() - since)));
     };
     button.hidden = false;
-    button.onclick = () => { paused = !paused; button.textContent = paused ? "Play" : "Pause"; run(); };
-    document.addEventListener("visibilitychange", run);
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }, { threshold: .25 }).observe(tv);
+    button.onclick = () => { paused = !paused; button.textContent = paused ? "Play" : "Pause"; since = performance.now(); run(); };
+    document.addEventListener("visibilitychange", () => { since = performance.now(); run(); });
+    run();
   }
 
   // Apps: the app's own movement and times. They fly from the button at the top left to the column.
   async function apps() {
-    const tv = await near("#apps-shot"), icons = $$(".icon", tv), label = $(".label", tv), slide = $(".slide", tv);
+    const frame = $("#apps-shot"), tv = await layers(frame), icons = $$(".icon", tv), label = $(".label", tv), slide = $(".slide", tv);
     const fall = (t) => t >= 1 ? 1 : 1 - Math.exp(-6.2 * t) * Math.cos(7.2 * t) * (1 - .15 * t);
     const flight = (row) => Array.from({ length: 31 }, (_, k) => {
       const t = k / 30, inButton = row < 4, across = 1 - (1 - Math.min(1, t * 1.5)) ** 3, f = fall(t);
@@ -444,51 +470,32 @@
       $(".button", tv).animate([{ opacity: 1, transform: "none" }, { transform: "scale(.88)", offset: .25 }, { transform: "none", offset: .5 }, { opacity: 0, transform: "none" }], open),
       $(".pulse", tv).animate([{ opacity: 0, transform: "none" }, { opacity: .8, offset: .5 }, { opacity: 0, transform: "scale(2.1)" }], open),
     );
-    moves.forEach((m) => { m.pause(); m.currentTime = 0; });
-    await inView(tv);
-    await wait(700);
-    moves.forEach((m) => m.play());
-    await Promise.all(moves.map((m) => m.finished));
-    done(tv);
+    replay(frame, tv, moves, 700);
   }
 
   // Weather: the day's curve is drawn and the temperature counts up to its value.
   async function weather() {
-    const tv = await near("#weather-shot"), strip = $(".count img", tv), last = 34;
+    const frame = $("#weather-shot"), tv = await layers(frame), strip = $(".count i", tv), last = 34;
     const cut = (right) => `inset(${px(326)} ${right}% ${px(203)} 0)`;
     const moves = [
       $(".curve", tv).animate({ clipPath: [cut(100), cut(0)] }, { duration: 1900, easing: "cubic-bezier(.45, 0, .4, 1)", fill: "both" }),
       strip.animate(Array.from({ length: last + 1 }, (_, n) => ({ transform: `translateY(${-100 * n / (last + 1)}%)`, offset: (n / last) ** 1.5, easing: "step-end" })), { duration: 1400, fill: "both" }),
     ];
-    moves.forEach((m) => { m.pause(); m.currentTime = 0; });
-    await inView(tv);
-    await wait(250);
-    moves.forEach((m) => m.play());
-    await Promise.all(moves.map((m) => m.finished));
-    done(tv);
+    replay(frame, tv, moves, 350);
   }
 
-  // Discover: the rows come in from both sides with the scroll, and are in place at mid-screen.
+  // Discover: the two rows glide in from the right, the second from further away.
   async function discover() {
-    const tv = await near("#discover-shot"), rows = $$(".row", tv);
-    let asked = false;
-    const place = () => {
-      asked = false;
-      const box = tv.getBoundingClientRect(), away = (box.top + box.height / 2) / innerHeight - .5;
-      const shift = 200 * Math.max(0, Math.min(1, away / .6));
-      rows.forEach((row, i) => { row.style.transform = `translateX(${px((i ? -shift : shift).toFixed(1))})`; });
-    };
-    const ask = () => { if (!asked) { asked = true; requestAnimationFrame(place); } };
-    place();
-    new IntersectionObserver(([e]) => {
-      (e.isIntersecting ? addEventListener : removeEventListener)("scroll", ask, { passive: true });
-      if (e.isIntersecting) ask();
-    }).observe(tv);
+    const frame = $("#discover-shot"), tv = await layers(frame);
+    replay(frame, tv, $$(".row", tv).map((row, i) => row.animate(
+      { transform: [`translateX(${36 + 20 * i}cqw)`, "none"] },
+      { duration: 1300, delay: 120 * i, easing: "cubic-bezier(.3, .1, .2, 1)", fill: "both" },
+    )), 200);
   }
 
   // A layer that doesn't load leaves the plain picture.
   const quiet = (f) => f().catch(() => {});
-  addEventListener("load", () => { setTimeout(() => quiet(hero), 300); [apps, weather, discover].forEach(quiet); });
+  addEventListener("load", () => setTimeout(() => [hero, apps, weather, discover].forEach(quiet), 300));
 })();
 </script>
 </body>
