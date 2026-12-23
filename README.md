@@ -9,6 +9,6 @@ https://vesty.tv/
 - `images/`: screenshots from a real TV
 - `robots.txt`, `sitemap.xml`: for search engines
 
-Contact: pedrograudev@gmail.com
+Contact: hello@vesty.tv
 
 © 2026 pedrograu. All rights reserved.
