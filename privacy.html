@@ -6,13 +6,16 @@
 <title>Vesty · Privacy policy</title>
 <meta name="description" content="What Vesty, the ad-free home screen for Android TV, keeps on your TV and what it sends, and to whom.">
 <link rel="canonical" href="https://vesty.tv/privacy.html">
-<meta name="theme-color" content="#0e1116">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1116">
 <style>
-  :root { --bg: #0e1116; --text: #f3f5f8; --soft: #d5dae1; --muted: #9aa4b2; --line: rgba(255, 255, 255, .08); --accent: #f25f5c; }
+  :root { color-scheme: light dark; --bg: #0e1116; --text: #f3f5f8; --soft: #d5dae1; --muted: #9aa4b2; --line: rgba(255, 255, 255, .08); --accent: #f25f5c; --link: #f3f5f8; }
+  @media (prefers-color-scheme: light) { :root { --bg: #fff; --text: #0e1116; --soft: #343c49; --muted: #535d6d; --line: rgba(14, 17, 22, .1); --link: #bd342f; } }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--soft); font: 17px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
   main { width: min(760px, 100% - 48px); margin: 0 auto; padding: 56px 0 80px; }
-  a { color: var(--text); }
+  a { color: var(--link); }
   h1 { color: var(--text); font-size: 38px; letter-spacing: -.02em; margin: 24px 0 4px; }
   h2 { color: var(--text); font-size: 22px; letter-spacing: -.01em; margin: 40px 0 8px; }
   .updated { color: var(--muted); margin: 0 0 28px; }
