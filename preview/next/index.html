@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Draft · Vesty: ad-free Android TV launcher for your Plex library</title>
 <meta name="description" content="Vesty is an ad-free home screen for Android TV and Google TV. Your Plex library comes first, with Discover, your apps and the weather close by. No tracking.">
 <meta property="og:type" content="website">
@@ -77,7 +77,7 @@
   #hero-shot { --cx: 0; --cy: 0; --cw: 1920; }
   #apps-shot { --cx: 60; --cy: 12; --cw: 1336; }
   #weather-shot { --cx: 90; --cy: 120; --cw: 1200; }
-  #discover-shot { --cx: 90; --cy: 300; --cw: 1560; }
+  #discover-shot { --cx: 76; --cy: 300; --cw: 1560; }
   div.shot { position: relative; container-type: inline-size; }
   .tv { --u: calc(100cqw / var(--cw)); position: absolute; inset: 0; pointer-events: none; }
   .at, .slide { position: absolute; }
@@ -181,11 +181,11 @@
     <a class="btn" href="#install">How to install</a>
     <p class="soon">Coming soon to Google Play</p>
       <div class="stage">
-        <i class="glow" style="--c:#1d6d94"></i><i class="glow on" style="--c:#93502a"></i><i class="glow" style="--c:#4b9cc2"></i>
+        <i class="glow" style="--c:#8a6a45"></i><i class="glow on" style="--c:#a0683c"></i><i class="glow" style="--c:#2f7d96"></i>
       <div class="shot" id="hero-shot">
         <picture>
           <source media="(max-width: 700px)" srcset="images/hero-phone.webp" width="740" height="740">
-          <img src="images/hero.webp" width="1280" height="720" fetchpriority="high" alt="Vesty's home screen: the focused show's artwork, title and details, above the Continue Watching and Recently Added rows">
+          <img src="images/hero.webp" width="1280" height="720" fetchpriority="high" alt="Vesty's home screen: Cowboy Bebop's artwork, episode and minutes left, above the Continue Watching and Recently Added rows">
         </picture>
         <template><div class="tv">
           <div class="arts"><picture><source media="(max-width: 700px)" srcset="images/hero-1-phone.webp"><img src="images/hero-1.webp" alt=""></picture><picture><source media="(max-width: 700px)" srcset="images/hero-phone.webp"><img src="images/hero.webp" alt=""></picture><picture><source media="(max-width: 700px)" srcset="images/hero-3-phone.webp"><img src="images/hero-3.webp" alt=""></picture></div>
@@ -205,7 +205,7 @@
     </div>
       <picture class="shot">
           <source media="(max-width: 700px)" srcset="images/library-phone.webp" width="740" height="740">
-          <img src="images/library.webp" width="1200" height="750" loading="lazy" alt="Close-up of a library tab: how many minutes are left of a film, and the Continue Watching and Recently Added rows">
+          <img src="images/library.webp" width="1200" height="750" loading="lazy" alt="Close-up of the Movies tab: 42 minutes left of Spider-Man: Across the Spider-Verse, and the Continue Watching and Recently Added rows">
         </picture>
   </div>
 </section>
@@ -219,10 +219,10 @@
       <div class="shot" id="discover-shot">
         <picture>
           <source media="(max-width: 700px)" srcset="images/discover-phone.webp" width="740" height="740">
-          <img src="images/discover.webp" width="1400" height="700" loading="lazy" alt="Close-up of the Discover tab: Avengers: Doomsday and the Trending today row, where each title says Ask for it or In your library">
+          <img src="images/discover.webp" width="1400" height="700" loading="lazy" alt="Close-up of the Discover tab: Avengers: Doomsday, not in the library, the Trending today row, where each title says Ask for it, and the Streaming platforms">
         </picture>
         <template><div class="tv">
-          <img class="at" style="--x:90;--y:300;--w:1560;--h:780" src="images/discover-plate.webp" alt="">
+          <img class="at" style="--x:76;--y:300;--w:1560;--h:780" src="images/discover-plate.webp" alt="">
           <img class="at row" style="--x:80;--y:660;--w:1840;--h:210" src="images/discover-row-1.webp" alt="">
           <img class="at row" style="--x:80;--y:957;--w:1840;--h:123" src="images/discover-row-2.webp" alt="">
         </div></template>
@@ -235,7 +235,7 @@
       </div>
       <picture class="shot">
           <source media="(max-width: 700px)" srcset="images/title-phone.webp" width="565" height="565">
-          <img src="images/title.webp" width="904" height="565" loading="lazy" alt="Close-up of a title: the Ask for this movie button and a More like this row of posters">
+          <img src="images/title.webp" width="904" height="565" loading="lazy" alt="Close-up of Avengers: Doomsday: the Ask for this movie and Trailer buttons, and a row of similar films">
         </picture>
     </div>
   </div>
@@ -250,14 +250,14 @@
       <div class="shot" id="apps-shot">
         <picture>
           <source media="(max-width: 700px)" srcset="images/apps-phone.webp" width="740" height="740">
-          <img src="images/apps.webp" width="1336" height="835" loading="lazy" alt="Close-up of the apps column below its button: the most used apps on the left, the top one selected and named, beside the home screen">
+          <img src="images/apps.webp" width="1336" height="835" loading="lazy" alt="Close-up of the apps column below its button: Plex, selected and named, Netflix, YouTube, Disney+, Prime Video and HBO Max, beside the home screen">
         </picture>
         <template><div class="tv">
           <img class="at" style="--x:0;--y:0;--w:1460;--h:870" src="images/apps-under.webp" alt="">
           <img class="at rest still" style="--x:0;--y:0;--w:1460;--h:870" src="images/apps-rest.webp" alt="">
           <div class="slide"><img class="at" style="--x:-112;--y:0;--w:1460;--h:870" src="images/apps-under.webp" alt=""><img class="at rest" style="--x:0;--y:0;--w:1460;--h:870" src="images/apps-rest.webp" alt=""></div>
           <i class="at pulse" style="--x:96;--y:42;--w:76;--h:76"></i>
-          <i class="at bit button" style="--x:96;--y:42;--w:76;--h:76;--bit:0"></i><i class="at bit icon" style="--x:89;--y:245;--w:86;--h:86;--bit:84"></i><i class="at bit icon" style="--x:98;--y:354;--w:72;--h:72;--bit:178"></i><i class="at bit icon" style="--x:98;--y:454;--w:72;--h:72;--bit:258"></i><i class="at bit icon" style="--x:98;--y:554;--w:72;--h:72;--bit:338"></i><i class="at bit icon" style="--x:98;--y:654;--w:72;--h:72;--bit:418"></i><i class="at bit icon" style="--x:98;--y:754;--w:72;--h:72;--bit:498"></i><i class="at bit label" style="--x:198;--y:261;--w:164;--h:58;--bit:578"></i>
+          <i class="at bit button" style="--x:96;--y:42;--w:76;--h:76;--bit:0"></i><i class="at bit icon" style="--x:89;--y:245;--w:90;--h:90;--bit:84"></i><i class="at bit icon" style="--x:98;--y:354;--w:72;--h:72;--bit:182"></i><i class="at bit icon" style="--x:98;--y:454;--w:72;--h:72;--bit:262"></i><i class="at bit icon" style="--x:98;--y:554;--w:72;--h:72;--bit:342"></i><i class="at bit icon" style="--x:98;--y:654;--w:72;--h:72;--bit:422"></i><i class="at bit icon" style="--x:98;--y:754;--w:72;--h:72;--bit:502"></i><i class="at bit label" style="--x:198;--y:261;--w:119;--h:58;--bit:582"></i>
         </div></template>
       </div>
   </div>
@@ -272,12 +272,12 @@
       <div class="shot" id="weather-shot">
         <picture>
           <source media="(max-width: 700px)" srcset="images/weather-phone.webp" width="740" height="740">
-          <img src="images/weather.webp" width="1200" height="750" loading="lazy" alt="Close-up of the weather: the temperature now, the day's high and low, and its curve hour by hour">
+          <img src="images/weather.webp" width="1200" height="750" loading="lazy" alt="Close-up of the weather: 34° now, the day's high and low, and its curve hour by hour">
         </picture>
         <template><div class="tv">
           <img class="at" style="--x:90;--y:120;--w:1200;--h:750" src="images/weather-plate.webp" alt="">
           <img class="at curve" style="--x:90;--y:120;--w:1200;--h:750" src="images/weather.webp" alt="">
-          <div class="at count" style="--x:360;--y:200;--w:160;--h:130"><img src="images/weather-count.webp" alt=""></div>
+          <div class="at count" style="--x:360;--y:200;--w:230;--h:130"><img src="images/weather-count.webp" alt=""></div>
         </div></template>
       </div>
   </div>
@@ -290,8 +290,8 @@
       <p>Search by typing, or by voice on TVs that support it. Or browse by decade or from A to Z.</p>
     </div>
       <picture class="shot">
-          <source media="(max-width: 700px)" srcset="images/search-phone.webp" width="638" height="638">
-          <img src="images/search.webp" width="1020" height="638" loading="lazy" alt="Close-up of a library: posters, filters by decade and the A to Z index">
+          <source media="(max-width: 700px)" srcset="images/search-phone.webp" width="740" height="740">
+          <img src="images/search.webp" width="1200" height="750" loading="lazy" alt="Close-up of a search for Harry Potter: the microphone, the text box, and the films found, with their titles and years">
         </picture>
   </div>
 </section>
@@ -306,7 +306,7 @@
 <section id="install">
   <div class="wrap narrow">
     <h2>Set it up from your TV</h2>
-    <p>You need an Android TV or Google TV with Android 8.0 or newer, a Plex server (yours or one shared with you) and the Plex app, which plays your titles.</p>
+    <p>You need an Android TV or Google TV, a Plex server (yours or one shared with you) and the Plex app, which plays your titles.</p>
     <ol class="steps">
       <li><span><strong>Install Vesty from Google Play.</strong> Coming soon.</span></li>
       <li><span><strong>Open it, choose Plex and scan the QR code</strong>, or enter the code at plex.tv/link. No server yet? Try the demo.</span></li>
@@ -322,8 +322,8 @@
     <div>
       <details><summary>Does Vesty remove the ads from my TV's own home screen?</summary><p>No, that screen doesn't change. Vesty opens instead when you press Home.</p></details>
       <details><summary>How do I turn on Discover?</summary><p>Choose ⚙ → Discover and type the address of your Seerr. If someone else runs your Plex server, ask them for it.</p></details>
-      <details><summary>Why does Vesty use an accessibility service?</summary><p>So that Home on the remote opens Vesty. It receives the remote's button presses and sees when the TV's own home screen opens. It doesn't read your screen, and keeps and sends nothing. You can turn it off in Settings → Accessibility.</p></details>
-      <details><summary>What does Vesty connect to?</summary><p>plex.tv, your Plex server, and Open-Meteo for the weather. With Seerr, also that server, image.tmdb.org for pictures and YouTube for trailers. The <a href="../../privacy.html">privacy policy</a> says what each one gets.</p></details>
+      <details><summary>Why does Vesty use an accessibility service?</summary><p>So that Home on the remote opens Vesty. It doesn't read your screen and sends nothing. You can turn it off in Settings → Accessibility.</p></details>
+      <details><summary>What does Vesty connect to?</summary><p>Only Plex, your own server and Open-Meteo, for the weather. If you use Seerr, also Seerr, TMDB for pictures and YouTube for trailers. More in the <a href="../../privacy.html">privacy policy</a>.</p></details>
       <details><summary>Which languages is it in?</summary><p>English, Spanish, German, Portuguese (Brazil and Portugal) and Simplified Chinese.</p></details>
     </div>
   </div>
@@ -432,7 +432,7 @@
 
   // Weather: the day's curve is drawn and the temperature counts up to its value.
   async function weather() {
-    const tv = await near("#weather-shot"), strip = $(".count img", tv), last = 7;
+    const tv = await near("#weather-shot"), strip = $(".count img", tv), last = 34;
     const cut = (right) => `inset(${px(326)} ${right}% ${px(203)} 0)`;
     const moves = [
       $(".curve", tv).animate({ clipPath: [cut(100), cut(0)] }, { duration: 1900, easing: "cubic-bezier(.45, 0, .4, 1)", fill: "both" }),
