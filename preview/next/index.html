@@ -92,7 +92,6 @@
   .arts, .bands, .arts picture, .bands picture { position: absolute; inset: 0; }
   .arts { isolation: isolate; }
   .bands { --band: linear-gradient(transparent calc((648 - var(--cy)) * var(--u)), #000 calc((660 - var(--cy)) * var(--u)) calc((870 - var(--cy)) * var(--u)), transparent calc((882 - var(--cy)) * var(--u))); -webkit-mask: var(--band); mask: var(--band); }
-  .ring { opacity: 0; border: calc(4 * var(--u)) solid #fff; border-radius: calc(24 * var(--u)); }
 
   .still { clip-path: inset(0 0 0 calc(210 * var(--u))); }
   /* The page slides but its artwork stays: only the texts, the row and the bar are let through. */
@@ -145,7 +144,7 @@
     .feature.flip .text { order: 0; }
   }
   @media (max-width: 700px) {
-    #hero-shot { --cx: 60; --cy: 180; --cw: 900; }
+    #hero-shot { --cx: 76; --cy: 180; --cw: 900; }
     #apps-shot { --cw: 835; }
     #weather-shot, #discover-shot { --cw: 740; }
     .wrap { width: calc(100% - 32px); }
@@ -191,7 +190,6 @@
         <template><div class="tv">
           <div class="arts"><picture><source media="(max-width: 700px)" srcset="images/hero-1-phone.webp"><img src="images/hero-1.webp" alt=""></picture><picture><source media="(max-width: 700px)" srcset="images/hero-phone.webp"><img src="images/hero.webp" alt=""></picture><picture><source media="(max-width: 700px)" srcset="images/hero-3-phone.webp"><img src="images/hero-3.webp" alt=""></picture></div>
           <div class="bands"><picture><source media="(max-width: 700px)" srcset="images/hero-1-phone.webp"><img src="images/hero-1.webp" alt=""></picture><picture><source media="(max-width: 700px)" srcset="images/hero-phone.webp"><img src="images/hero.webp" alt=""></picture><picture><source media="(max-width: 700px)" srcset="images/hero-3-phone.webp"><img src="images/hero-3.webp" alt=""></picture></div>
-          <i class="at ring" style="--x:81;--y:661;--w:365;--h:207"></i>
         </div></template>
       </div>
         <button class="pause" type="button" hidden>Pause</button>
@@ -374,25 +372,24 @@
     seen(el, { threshold: .08 }).then(() => { el.classList.add("eased"); el.classList.remove("wait"); });
   }
 
-  // Hero: Right, Right, Left, Left along Continue Watching. The row and the cursor go first, then the artwork.
-  const RING = [81, 445, 561], ROW = [0, 0, 248], ORDER = [1, 2, 1, 0];
+  // Hero: Right, Right, Left, Left along Continue Watching. The focused card and its row go first, then the artwork.
+  const ROW = [0, 0, 248], ORDER = [1, 2, 1, 0];
   async function hero() {
-    const tv = await layers($("#hero-shot"), true), button = $(".pause"), ring = $(".ring", tv), glows = $$(".glow");
+    const tv = await layers($("#hero-shot"), true), button = $(".pause"), glows = $$(".glow");
     const arts = $$(".arts picture", tv), bands = $$(".bands picture", tv);
     let step = 0, timer, paused = false, visible = false, z = 1;
     for (const all of [arts, bands]) all.forEach((el, i) => { el.style.opacity = i === 1 ? 1 : 0; });
     const show = (all, i, from, timing) => {
       all[i].style.zIndex = ++z; all[i].style.opacity = 1;
-      all[i].animate([{ opacity: 0, transform: `translateX(${px(from)})` }, { opacity: 1, transform: "none" }], { fill: "backwards", ...timing })
+      if (from) all[i].animate({ transform: [`translateX(${px(from)})`, "none"] }, { ...timing, duration: 300 });
+      all[i].animate({ opacity: [0, 1] }, { fill: "backwards", ...timing })
         .finished.then(() => all.forEach((el, k) => { if (k !== i) el.style.opacity = 0; }));
     };
     const go = () => {
       const was = ORDER[step], now = ORDER[step = (step + 1) % ORDER.length], by = ROW[now] - ROW[was];
-      const ease = { duration: 300, easing: "cubic-bezier(.4, 0, .2, 1)" };
-      bands[was].animate({ transform: ["none", `translateX(${px(-by)})`] }, { ...ease, fill: "none" });
+      const ease = { duration: 160, easing: "cubic-bezier(.4, 0, .2, 1)" };
+      bands[was].animate({ transform: ["none", `translateX(${px(-by)})`] }, { ...ease, duration: 300 });
       show(bands, now, by, ease);
-      const x = (i) => `translateX(${px(RING[i] - RING[0])})`;
-      ring.animate([{ opacity: 1, transform: x(was) }, { opacity: 1, transform: x(now), offset: .7, easing: "linear" }, { opacity: 0, transform: x(now) }], { duration: 430, easing: ease.easing });
       show(arts, now, 0, { duration: 550, delay: 450, easing: "ease-in-out" });
       setTimeout(() => glows.forEach((g, i) => g.classList.toggle("on", i === now)), 450);
     };
