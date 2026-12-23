@@ -6,7 +6,7 @@ https://vesty.tv/
 - `index.html`: the landing page
 - `privacy.html`: the privacy policy (linked from Google Play)
 - `images/`: screenshots from a real TV
-- `robots.txt`, `sitemap.xml`: for search engines; `preview/` stays out of the sitemap and each page has `noindex`
+- `robots.txt`, `sitemap.xml`: for search engines
 
 Contact: pedrograudev@gmail.com
 
