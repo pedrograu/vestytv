@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Vesty on a TV: a show's page with its artwork, a Play button and its episodes">
 <meta property="og:locale" content="en">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0e1116">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff8a73'/%3E%3Cstop offset='1' stop-color='%23f25f5c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='11' fill='%230e1116'/%3E%3Cpath d='M12.5 12h7l4.5 15.5L28.5 12h7l-8 24h-7z' fill='url(%23g)'/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
@@ -66,13 +66,16 @@
 </script>
 <style>
   :root {
-    --bg: #0e1116;
-    --surface: #1a1f27;
-    --line: rgba(255, 255, 255, .08);
-    --text: #f3f5f8;
-    --soft: #d5dae1;
-    --muted: #9aa4b2;
+    --bg: #fff;
+    --tint: #f3f5f9;
+    --screen: #0e1116;
+    --line: rgba(14, 17, 22, .1);
+    --text: #0e1116;
+    --soft: #343c49;
+    --muted: #535d6d;
     --accent: #f25f5c;
+    --accent-text: #bd342f;
+    --shadow: 0 2px 6px rgba(20, 28, 45, .1), 0 28px 56px -20px rgba(20, 28, 45, .38);
     --radius: 18px;
     --max: 1180px;
   }
@@ -84,12 +87,12 @@
   }
   a { color: inherit; }
   p { margin: 0; color: var(--muted); }
-  p a, .steps a { text-underline-offset: 3px; }
+  p a, .steps a { color: var(--accent-text); text-underline-offset: 3px; }
   p strong { color: var(--text); }
   .wrap { width: min(var(--max), 100% - 48px); margin-inline: auto; }
 
   nav {
-    position: sticky; top: 0; z-index: 10; background: rgba(14, 17, 22, .8); border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 10; background: rgba(255, 255, 255, .82); border-bottom: 1px solid var(--line);
     backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
   }
   nav .wrap { display: flex; align-items: center; gap: 28px; height: 64px; font-size: 15px; }
@@ -99,22 +102,26 @@
   .logo svg { width: 30px; height: 30px; }
 
   h1, h2 { font-weight: 800; letter-spacing: -.03em; line-height: 1.08; margin: 0 0 16px; text-wrap: balance; }
-  h1 { font-size: clamp(40px, 6.4vw, 76px); max-width: 15ch; margin-inline: auto; }
+  h1 { font-size: clamp(40px, 5.2vw, 68px); max-width: 24ch; margin-inline: auto; }
   h2 { font-size: clamp(30px, 3.6vw, 44px); }
   h3 { font-size: 20px; letter-spacing: -.01em; margin: 0 0 4px; }
 
-  .hero { padding: 80px 0 0; text-align: center; overflow-x: clip; }
-  .hero p { font-size: clamp(18px, 2vw, 21px); max-width: 36ch; margin: 0 auto 28px; }
-  .hero .soon { font-size: 15px; margin: 14px auto 56px; }
+  .hero { padding: 64px 0 0; text-align: center; overflow-x: clip; background: linear-gradient(#fff1ee, #fff 460px); }
+  .hero p { font-size: clamp(18px, 2vw, 21px); max-width: 58ch; margin: 0 auto 26px; text-wrap: balance; }
+  .hero .soon { font-size: 15px; margin: 12px auto 44px; }
   .btn {
     display: inline-block; padding: 14px 24px; border-radius: 999px; font-weight: 600; font-size: 17px;
     text-decoration: none; background: var(--accent); color: #1a0b09;
   }
   .btn:hover { background: #ff7a72; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; border-radius: 6px; }
+  .btn:focus-visible, .pause:focus-visible { border-radius: 999px; }
 
   /* On a computer the pictures are close-ups of the TV's screen, on a tablet the whole screen, and on
      a phone the whole screen too, sliding past a narrower frame. */
-  .shot { display: block; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); }
+  .shot { display: block; overflow: hidden; border-radius: var(--radius); background: var(--screen); box-shadow: var(--shadow); }
+  /* The hero is the whole TV, with its bezel. The others are close-ups of its screen. */
+  #hero-shot { border: 10px solid #171b22; border-radius: 20px; }
   .shot img { display: block; width: 100%; height: auto; }
 
   /* Motion: layers over a picture, placed in the TV's 1920x1080 pixels (--u is one of them). Each
@@ -132,9 +139,9 @@
   .shot img.at { width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); }
 
   .stage { position: relative; isolation: isolate; }
-  .glow { position: absolute; z-index: -1; inset: -12% -9%; opacity: 0; transition: opacity 1s; background: radial-gradient(closest-side, var(--c), transparent); }
-  .glow.on { opacity: .55; }
-  .pause { position: absolute; right: 0; top: calc(100% + 8px); padding: 8px 16px; min-height: 40px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--soft); font: inherit; font-size: 15px; cursor: pointer; }
+  .glow { position: absolute; z-index: -1; inset: -9% -11%; opacity: 0; transition: opacity 1s; background: radial-gradient(closest-side, var(--c), transparent); }
+  .glow.on { opacity: .9; }
+  .pause { position: absolute; right: 0; top: calc(100% + 16px); padding: 8px 16px; min-height: 40px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--soft); font: inherit; font-size: 15px; cursor: pointer; }
   .pause:hover { color: var(--text); }
   .arts, .bands, .arts picture, .bands picture, .curve { position: absolute; inset: 0; }
   .arts { isolation: isolate; }
@@ -160,17 +167,18 @@
   .feature.flip .text { order: 2; }
   .text p + p { margin-top: 14px; }
 
+  .discover, #install { background: var(--tint); margin-top: 112px; padding-bottom: 112px; }
   .discover .intro { max-width: 680px; margin-bottom: 40px; }
   .discover .more { margin-top: 40px; }
   .points { display: grid; gap: 24px; }
   .note { font-size: 16px; padding-top: 20px; border-top: 1px solid var(--line); }
 
   .narrow { max-width: 760px; }
-  .steps { margin: 32px 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 18px; color: var(--soft); }
-  .steps li { counter-increment: step; display: grid; grid-template-columns: 30px 1fr; gap: 16px; }
+  .steps { margin: 32px 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 12px; color: var(--soft); }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 30px 1fr; gap: 16px; padding: 20px; border-radius: 14px; background: var(--bg); box-shadow: 0 1px 3px rgba(20, 28, 45, .1); }
   .steps li::before {
     content: counter(step); width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
-    font-size: 15px; font-weight: 700; background: var(--surface); color: var(--text);
+    font-size: 15px; font-weight: 700; background: #ffe5e0; color: #8f221e;
   }
   .steps strong { color: var(--text); }
 
@@ -178,7 +186,7 @@
   details:last-child { border-bottom: 1px solid var(--line); }
   summary { list-style: none; cursor: pointer; padding: 20px 0; font-weight: 600; display: flex; justify-content: space-between; gap: 20px; }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; font-size: 26px; line-height: 1; font-weight: 400; color: var(--muted); }
+  summary::after { content: "+"; font-size: 26px; line-height: 1; font-weight: 400; color: var(--accent-text); }
   details[open] summary::after { content: "–"; }
   details p { padding-bottom: 22px; }
 
@@ -194,7 +202,11 @@
   }
   @media (max-width: 700px) {
     .wrap { width: calc(100% - 32px); }
-    .shot { margin-inline: -16px; border-inline: 0; border-radius: 0; }
+    #hero-shot { border-width: 0; }
+    .shot, #hero-shot { border-radius: 14px; }
+    :root { --shadow: 0 1px 4px rgba(20, 28, 45, .14), 0 16px 28px -14px rgba(20, 28, 45, .35); }
+    .discover, #install { margin-top: 80px; padding-bottom: 80px; }
+    .steps li { padding: 16px; }
     nav .wrap { gap: 20px; }
     .hero { padding-top: 52px; }
     .hero .soon { margin-bottom: 40px; }
@@ -215,7 +227,7 @@
     .slides { --pan: 1; }
     @supports (animation-timeline: view()) { :root { --pan: 1; } }
     .shot {
-      --vh: 1vh; --tall: min(35.6 * var(--vh) + 100px, 94vw); --way: (100 * var(--vh) - 64px + var(--tall));
+      --vh: 1vh; --tall: min(33 * var(--vh) + 92px, 86vw); --way: (100 * var(--vh) - 64px + var(--tall));
       overflow: clip; view-timeline: --frame block; view-timeline-inset: 64px 0;
     }
     @supports (height: 1svh) { .shot { --vh: 1svh; } }
@@ -253,10 +265,10 @@
     <a class="btn" href="#install">How to install</a>
     <p class="soon">Coming soon to Google Play</p>
       <div class="stage">
-        <i class="glow" style="--c:#8a6a45"></i><i class="glow on" style="--c:#a0683c"></i><i class="glow" style="--c:#2f7d96"></i>
+        <i class="glow" style="--c:#f3cf9b"></i><i class="glow on" style="--c:#ffbd9c"></i><i class="glow" style="--c:#9ed6e8"></i>
       <div class="shot" id="hero-shot">
         <div class="pan"><picture>
-          <source media="(max-width: 700px) and (orientation: portrait)" srcset="images/hero.webp 1280w, images/hero-large.webp 1920w" sizes="165vw"><img src="images/hero.webp" width="1280" height="720" fetchpriority="high" alt="Vesty's home screen: Cowboy Bebop's artwork, episode and minutes left, above the Continue Watching and Recently Added rows">
+          <source media="(max-width: 700px) and (orientation: portrait)" srcset="images/hero.webp 1280w, images/hero-large.webp 1920w" sizes="150vw"><img src="images/hero.webp" width="1280" height="720" fetchpriority="high" alt="Vesty's home screen: Cowboy Bebop's artwork, episode and minutes left, above the Continue Watching and Recently Added rows">
         </picture></div>
         <template><div class="tv">
           <div class="arts"><picture><img src="images/hero-1.webp" alt=""></picture><picture><img src="images/hero.webp" alt=""></picture><picture><img src="images/hero-3.webp" alt=""></picture></div>
@@ -275,7 +287,7 @@
       <p>Continue Watching, Recently Added and your Plex Watchlist, with a tab for each library. Your rows still show when your server is off.</p>
     </div>
       <div class="shot"><div class="pan"><picture>
-          <source media="(max-width: 900px)" srcset="images/library-whole.webp 1280w, images/library-large.webp 1920w" sizes="(max-width: 700px) and (orientation: portrait) 165vw, 100vw" width="1280" height="720">
+          <source media="(max-width: 900px)" srcset="images/library-whole.webp 1280w, images/library-large.webp 1920w" sizes="(max-width: 700px) and (orientation: portrait) 150vw, 100vw" width="1280" height="720">
           <img src="images/library.webp" width="1098" height="750" loading="lazy" alt="The Movies tab: 42 minutes left of Spider-Man: Across the Spider-Verse, and the Continue Watching and Recently Added rows">
         </picture></div></div>
   </div>
@@ -289,7 +301,7 @@
     </div>
       <div class="shot" id="discover-shot">
         <div class="pan"><picture>
-          <source media="(max-width: 900px)" srcset="images/discover-whole.webp 1280w, images/discover-large.webp 1920w" sizes="(max-width: 700px) and (orientation: portrait) 165vw, 100vw" width="1280" height="720">
+          <source media="(max-width: 900px)" srcset="images/discover-whole.webp 1280w, images/discover-large.webp 1920w" sizes="(max-width: 700px) and (orientation: portrait) 150vw, 100vw" width="1280" height="720">
           <img src="images/discover.webp" width="1474" height="784" loading="lazy" alt="The Discover tab: Avengers: Doomsday, not in the library, the Trending today row, where each title says Ask for it, and the Streaming platforms">
         </picture></div>
         <template><div class="tv">
@@ -305,7 +317,7 @@
         <p class="note">All of this needs <a href="https://seerr.dev">Seerr</a>, a separate server that you or your Plex server's owner runs. The rest of Vesty works without it.</p>
       </div>
       <div class="shot"><div class="pan"><picture>
-          <source media="(max-width: 900px)" srcset="images/title-whole.webp 1280w, images/title-large.webp 1920w" sizes="(max-width: 700px) and (orientation: portrait) 165vw, 100vw" width="1280" height="720">
+          <source media="(max-width: 900px)" srcset="images/title-whole.webp 1280w, images/title-large.webp 1920w" sizes="(max-width: 700px) and (orientation: portrait) 150vw, 100vw" width="1280" height="720">
           <img src="images/title.webp" width="1034" height="560" loading="lazy" alt="Avengers: Doomsday: the Ask for this movie and Trailer buttons, and a row of similar films">
         </picture></div></div>
     </div>
@@ -320,7 +332,7 @@
     </div>
       <div class="shot" id="apps-shot">
         <div class="pan"><picture>
-          <source media="(max-width: 900px)" srcset="images/apps-whole.webp 1280w, images/apps-large.webp 1920w" sizes="(max-width: 700px) and (orientation: portrait) 165vw, 100vw" width="1280" height="720">
+          <source media="(max-width: 900px)" srcset="images/apps-whole.webp 1280w, images/apps-large.webp 1920w" sizes="(max-width: 700px) and (orientation: portrait) 150vw, 100vw" width="1280" height="720">
           <img src="images/apps.webp" width="1118" height="920" loading="lazy" alt="The apps column below its button: Plex, selected and named, Netflix, YouTube, Disney+, Prime Video and HBO Max, beside the home screen">
         </picture></div>
         <template><div class="tv">
@@ -342,7 +354,7 @@
     </div>
       <div class="shot" id="weather-shot">
         <div class="pan"><picture>
-          <source media="(max-width: 900px)" srcset="images/weather-whole.webp 1280w, images/weather-large.webp 1920w" sizes="(max-width: 700px) and (orientation: portrait) 165vw, 100vw" width="1280" height="720">
+          <source media="(max-width: 900px)" srcset="images/weather-whole.webp 1280w, images/weather-large.webp 1920w" sizes="(max-width: 700px) and (orientation: portrait) 150vw, 100vw" width="1280" height="720">
           <img src="images/weather.webp" width="1122" height="641" loading="lazy" alt="The weather: 34° now, the day's high and low, and its curve hour by hour">
         </picture></div>
         <template><div class="tv">
@@ -361,7 +373,7 @@
       <p>Search by typing, or by voice on TVs that support it. Or browse by decade or from A to Z.</p>
     </div>
       <div class="shot"><div class="pan"><picture>
-          <source media="(max-width: 900px)" srcset="images/search-whole.webp 1280w, images/search-large.webp 1920w" sizes="(max-width: 700px) and (orientation: portrait) 165vw, 100vw" width="1280" height="720">
+          <source media="(max-width: 900px)" srcset="images/search-whole.webp 1280w, images/search-large.webp 1920w" sizes="(max-width: 700px) and (orientation: portrait) 150vw, 100vw" width="1280" height="720">
           <img src="images/search.webp" width="1255" height="624" loading="lazy" alt="A search for Harry Potter: the microphone, the text box, and the films found, with their titles and years">
         </picture></div></div>
   </div>
