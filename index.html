@@ -18,7 +18,9 @@
 <meta property="og:image:alt" content="Vesty on a TV: a show's page with its artwork, a Play button and its episodes">
 <meta property="og:locale" content="en">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0e1116">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1116">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff8a73'/%3E%3Cstop offset='1' stop-color='%23f25f5c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='11' fill='%230e1116'/%3E%3Cpath d='M12.5 12h7l4.5 15.5L28.5 12h7l-8 24h-7z' fill='url(%23g)'/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
@@ -62,11 +64,16 @@
     document.documentElement.classList.add("slides");
     addEventListener("scroll", slide, { passive: true });
     for (const e of ["resize", "load", "DOMContentLoaded"]) addEventListener(e, slide);
+    // The frames are narrower in the light theme.
+    matchMedia("(prefers-color-scheme: light)").addEventListener?.("change", slide);
   })();
 </script>
 <style>
+  /* Dark is the base; "Light" at the end changes it on devices set to light. */
   :root {
+    color-scheme: light dark;
     --bg: #0e1116;
+    --nav: rgba(14, 17, 22, .8);
     --surface: #1a1f27;
     --line: rgba(255, 255, 255, .08);
     --text: #f3f5f8;
@@ -89,7 +96,7 @@
   .wrap { width: min(var(--max), 100% - 48px); margin-inline: auto; }
 
   nav {
-    position: sticky; top: 0; z-index: 10; background: rgba(14, 17, 22, .8); border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 10; background: var(--nav); border-bottom: 1px solid var(--line);
     backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
   }
   nav .wrap { display: flex; align-items: center; gap: 28px; height: 64px; font-size: 15px; }
@@ -133,6 +140,9 @@
 
   .stage { position: relative; isolation: isolate; }
   .glow { position: absolute; z-index: -1; inset: -12% -9%; opacity: 0; transition: opacity 1s; background: radial-gradient(closest-side, var(--c), transparent); }
+  .glow { --c: #a0683c; }
+  .glow:first-child { --c: #8a6a45; }
+  .glow:nth-child(3) { --c: #2f7d96; }
   .glow.on { opacity: .55; }
   .pause { position: absolute; right: 0; top: calc(100% + 8px); padding: 8px 16px; min-height: 40px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--soft); font: inherit; font-size: 15px; cursor: pointer; }
   .pause:hover { color: var(--text); }
@@ -228,6 +238,41 @@
     @supports not (animation-timeline: view()) { .pan { animation: none; } }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  /* Light: the TV's screen stays dark, so the pictures are objects on the page, with a shadow. The hero is
+     the whole TV, with its bezel; the others are close-ups. On phones they are cards, not edge to edge. */
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #fff; --nav: rgba(255, 255, 255, .82); --tint: #f3f5f9; --surface: #0e1116; --line: rgba(14, 17, 22, .1);
+      --text: #0e1116; --soft: #343c49; --muted: #535d6d; --link: #bd342f;
+      --shadow: 0 2px 6px rgba(20, 28, 45, .1), 0 28px 56px -20px rgba(20, 28, 45, .38);
+    }
+    p a, .steps a, summary::after { color: var(--link); }
+    h1 { font-size: clamp(40px, 5.2vw, 68px); max-width: 24ch; }
+    .hero { padding-top: 64px; background: linear-gradient(#fff1ee, #fff 460px); }
+    .hero p { max-width: 58ch; margin-bottom: 26px; text-wrap: balance; }
+    .hero .soon { margin: 12px auto 44px; }
+    .shot { border: 0; box-shadow: var(--shadow); }
+    #hero-shot { border: 10px solid #171b22; border-radius: 20px; }
+    .glow { --c: #ffbd9c; inset: -9% -11%; }
+    .glow:first-child { --c: #f3cf9b; }
+    .glow:nth-child(3) { --c: #9ed6e8; }
+    .glow.on { opacity: .9; }
+    .pause { top: calc(100% + 16px); }
+    .discover, #install { background: var(--tint); margin-top: 112px; padding-bottom: 112px; }
+    .steps { gap: 12px; }
+    .steps li { padding: 20px; border-radius: 14px; background: var(--bg); box-shadow: 0 1px 3px rgba(20, 28, 45, .1); }
+    .steps li::before { background: #ffe5e0; color: #8f221e; }
+  }
+  @media (prefers-color-scheme: light) and (max-width: 700px) {
+    :root { --shadow: 0 1px 4px rgba(20, 28, 45, .14), 0 16px 28px -14px rgba(20, 28, 45, .35); }
+    .hero { padding-top: 52px; }
+    .hero .soon { margin-bottom: 40px; }
+    .shot, #hero-shot { margin-inline: 0; border: 0; border-radius: 14px; }
+    .shot { --tall: min(33 * var(--vh) + 92px, 86vw); }
+    .discover, #install { margin-top: 80px; padding-bottom: 80px; }
+    .steps li { padding: 16px; }
+  }
 </style>
 </head>
 <body>
@@ -253,7 +298,7 @@
     <a class="btn" href="#install">How to install</a>
     <p class="soon">Coming soon to Google Play</p>
       <div class="stage">
-        <i class="glow" style="--c:#8a6a45"></i><i class="glow on" style="--c:#a0683c"></i><i class="glow" style="--c:#2f7d96"></i>
+        <i class="glow"></i><i class="glow on"></i><i class="glow"></i>
       <div class="shot" id="hero-shot">
         <div class="pan"><picture>
           <source media="(max-width: 700px) and (orientation: portrait)" srcset="images/hero.webp 1280w, images/hero-large.webp 1920w" sizes="165vw"><img src="images/hero.webp" width="1280" height="720" fetchpriority="high" alt="Vesty's home screen: Cowboy Bebop's artwork, episode and minutes left, above the Continue Watching and Recently Added rows">
