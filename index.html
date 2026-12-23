@@ -3,446 +3,544 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vesty · An ad-free home screen for Android TV, built around your media library</title>
-<meta name="description" content="Vesty is an ad-free home screen for Android TV and Google TV. Your media library first (works with Plex), your apps one press away, and no ads, sponsored rows or tracking.">
-<meta property="og:title" content="Vesty · Your TV, minus everything you didn't ask for">
-<meta property="og:description" content="An ad-free home screen for Android TV and Google TV that puts your media library first.">
-<meta property="og:image" content="https://vesty.tv/images/library.jpg">
+<title>Vesty: ad-free Android TV launcher for your Plex library</title>
+<meta name="description" content="Vesty is an ad-free home screen for Android TV and Google TV. Your Plex library comes first, with Discover, your apps and the weather close by. No tracking.">
+<link rel="canonical" href="https://vesty.tv/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vesty">
+<meta property="og:url" content="https://vesty.tv/">
+<meta property="og:title" content="Vesty: ad-free Android TV launcher for your Plex library">
+<meta property="og:description" content="Vesty is an ad-free home screen for Android TV and Google TV. Your Plex library comes first, with Discover, your apps and the weather close by. No tracking.">
+<meta property="og:image" content="https://vesty.tv/images/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vesty on a TV: a show's page with its artwork, a Play button and its episodes">
+<meta property="og:locale" content="en">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e1116">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff8a73'/%3E%3Cstop offset='1' stop-color='%23f25f5c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='11' fill='%230e1116'/%3E%3Cpath d='M12.5 12h7l4.5 15.5L28.5 12h7l-8 24h-7z' fill='url(%23g)'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Vesty",
+  "url": "https://vesty.tv/",
+  "description": "Vesty is an ad-free home screen for Android TV and Google TV. Your Plex library comes first, with Discover, your apps and the weather close by. No tracking.",
+  "applicationCategory": "UtilitiesApplication",
+  "applicationSubCategory": "Home screen for TV",
+  "operatingSystem": "Android TV or Google TV, Android 8.0 or newer",
+  "softwareRequirements": "A Plex server and the Plex app",
+  "featureList": [
+    "Continue Watching, Recently Added and Plex Watchlist on the home screen",
+    "Popular and new titles by streaming platform, similar titles, trailers and requests, with Seerr",
+    "Most used apps one press away",
+    "Seven-day weather forecast",
+    "Search by text or voice"
+  ],
+  "inLanguage": ["en", "es", "de", "pt-BR", "pt-PT", "zh-Hans"],
+  "image": "https://vesty.tv/images/share.jpg"
+}
+</script>
+<script>
+  // Phones without CSS scroll timelines: the pictures slide with the scroll from here (see "Phones" in the styles).
+  if (!(window.CSS && CSS.supports("animation-timeline: view()"))) (() => {
+    const phone = matchMedia("(max-width: 700px) and (orientation: portrait) and (prefers-reduced-motion: no-preference)");
+    const pans = document.getElementsByClassName("pan");
+    let width = 0, height = 0;
+    const slide = () => {
+      // The smallest height seen, so that nothing jumps when the browser's bar hides.
+      if (width !== innerWidth) { width = innerWidth; height = innerHeight; }
+      height = Math.min(height, innerHeight);
+      for (const pan of pans) {
+        const frame = pan.parentNode, box = frame.getBoundingClientRect();
+        if (box.bottom < -200 || box.top > height + 200) continue;
+        const done = (height - box.bottom) / (height - 64 - box.height);
+        pan.style.transform = phone.matches ? `translate3d(${(frame.clientWidth - pan.offsetWidth) * Math.min(1, Math.max(0, (done - .16) / .76))}px, 0, 0)` : "";
+      }
+    };
+    document.documentElement.classList.add("slides");
+    addEventListener("scroll", slide, { passive: true });
+    for (const e of ["resize", "load", "DOMContentLoaded"]) addEventListener(e, slide);
+  })();
+</script>
 <style>
   :root {
     --bg: #0e1116;
-    --bg-2: #12161d;
     --surface: #1a1f27;
     --line: rgba(255, 255, 255, .08);
     --text: #f3f5f8;
     --soft: #d5dae1;
     --muted: #9aa4b2;
     --accent: #f25f5c;
-    --accent-2: #ff8a73;
-    --cool: #7fc4ff;
     --radius: 18px;
     --max: 1180px;
-    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; overflow-x: hidden; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
   body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased;
+    font: 18px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
-  img { display: block; max-width: 100%; height: auto; }
   a { color: inherit; }
+  p { margin: 0; color: var(--muted); }
+  p a, .steps a { text-underline-offset: 3px; }
+  p strong { color: var(--text); }
   .wrap { width: min(var(--max), 100% - 48px); margin-inline: auto; }
 
-  /* Nav */
   nav {
-    position: sticky; top: 0; z-index: 10;
-    backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
-    background: rgba(14, 17, 22, .6); border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 10; background: rgba(14, 17, 22, .8); border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
   }
-  nav .wrap { display: flex; align-items: center; gap: 32px; height: 64px; }
-  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; text-decoration: none; letter-spacing: -.01em; }
-  .logo-mark { width: 30px; height: 30px; flex: none; }
-  nav ul { display: flex; gap: 26px; list-style: none; margin: 0 0 0 auto; padding: 0; }
-  nav ul a { color: var(--muted); text-decoration: none; font-size: 15px; transition: color .2s; }
-  nav ul a:hover { color: var(--text); }
+  nav .wrap { display: flex; align-items: center; gap: 28px; height: 64px; font-size: 15px; }
+  nav a:not(.logo) { color: var(--soft); text-decoration: none; padding: 10px 0; }
+  nav a:hover { color: var(--text); }
+  .logo { display: flex; align-items: center; gap: 10px; margin-right: auto; font-weight: 700; font-size: 19px; text-decoration: none; }
+  .logo svg { width: 30px; height: 30px; }
 
-  /* Buttons */
+  h1, h2 { font-weight: 800; letter-spacing: -.03em; line-height: 1.08; margin: 0 0 16px; text-wrap: balance; }
+  h1 { font-size: clamp(40px, 6.4vw, 76px); max-width: 15ch; margin-inline: auto; }
+  h2 { font-size: clamp(30px, 3.6vw, 44px); }
+  h3 { font-size: 20px; letter-spacing: -.01em; margin: 0 0 4px; }
+
+  .hero { padding: 80px 0 0; text-align: center; overflow-x: clip; }
+  .hero p { font-size: clamp(18px, 2vw, 21px); max-width: 36ch; margin: 0 auto 28px; }
+  .hero .soon { font-size: 15px; margin: 14px auto 56px; }
   .btn {
-    display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px;
-    font-weight: 600; font-size: 16px; text-decoration: none; border: 1px solid transparent;
-    transition: transform .2s, box-shadow .2s, background .2s, border-color .2s; cursor: pointer;
+    display: inline-block; padding: 14px 24px; border-radius: 999px; font-weight: 600; font-size: 17px;
+    text-decoration: none; background: var(--accent); color: #1a0b09;
   }
-  .btn svg { width: 18px; height: 18px; }
-  .btn-primary { background: var(--accent); color: #1a0b09; box-shadow: 0 10px 30px -10px rgba(242, 95, 92, .7); }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px -12px rgba(242, 95, 92, .85); }
-  .btn-ghost { background: rgba(255, 255, 255, .04); border-color: var(--line); color: var(--text); }
-  .btn-ghost:hover { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .18); }
-  .btn-sm { padding: 9px 16px; font-size: 14px; }
+  .btn:hover { background: #ff7a72; }
 
-  /* Hero */
-  /* The glows are wider than a phone: clip them here, since iOS Safari ignores body's overflow-x. */
-  .hero { position: relative; padding: 96px 0 40px; text-align: center; isolation: isolate; overflow-x: clip; }
-  .hero::before, .hero::after {
-    content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(90px); opacity: .55;
-  }
-  .hero::before { width: 620px; height: 420px; left: 50%; top: 40px; transform: translateX(-80%); background: radial-gradient(#2b4a6f, transparent 70%); }
-  .hero::after { width: 560px; height: 380px; left: 50%; top: 120px; transform: translateX(-5%); background: radial-gradient(rgba(242, 95, 92, .45), transparent 70%); }
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
-    border: 1px solid var(--line); background: rgba(255, 255, 255, .03); color: var(--soft); font-size: 14px;
-  }
-  .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
-  h1 {
-    font-size: clamp(44px, 7.4vw, 88px); line-height: 1.02; letter-spacing: -.035em; margin: 22px auto 20px; max-width: 16ch; font-weight: 800;
-  }
-  h1 .grad {
-    background: linear-gradient(100deg, var(--accent-2), var(--accent) 45%, #e0436b);
-    -webkit-background-clip: text; background-clip: text; color: transparent; white-space: nowrap;
-  }
-  .lede { font-size: clamp(18px, 2vw, 21px); color: var(--muted); max-width: 40ch; margin: 0 auto 34px; }
-  .ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-  .badges { display: flex; gap: 10px 22px; justify-content: center; flex-wrap: wrap; margin: 30px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 14px; }
-  .badges li { display: flex; align-items: center; gap: 7px; }
-  .badges svg { width: 16px; height: 16px; color: var(--accent); }
+  /* On a computer the pictures are close-ups of the TV's screen, on a tablet the whole screen, and on
+     a phone the whole screen too, sliding past a narrower frame. */
+  .shot { display: block; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); }
+  .shot img { display: block; width: 100%; height: auto; }
 
-  /* TV frame */
-  .tv { margin: 72px auto 0; max-width: 1000px; perspective: 1600px; }
-  .tv-screen {
-    position: relative; border-radius: 14px; padding: 10px; background: linear-gradient(#22272f, #0b0d11);
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 40px 120px -30px rgba(0, 0, 0, .9), 0 30px 80px -40px rgba(242, 95, 92, .35);
-    transform: rotateX(8deg); transform-origin: 50% 100%; transition: transform 1.2s cubic-bezier(.2, .7, .2, 1);
+  /* Motion: layers over a picture, placed in the TV's 1920x1080 pixels (--u is one of them). Each
+     stage shows the box of the TV that starts at --cx, --cy and is --cw wide, as its picture does. */
+  .shot { --cx: 0; --cy: 0; --cw: 1920; }
+  @media (min-width: 901px) {
+    #apps-shot { --cx: 60; --cy: 26; --cw: 1118; }
+    #weather-shot { --cx: 78; --cy: 118; --cw: 1122; }
+    #discover-shot { --cx: 64; --cy: 296; --cw: 1474; }
   }
-  .tv.in .tv-screen { transform: rotateX(0); }
-  .tv-screen img { border-radius: 6px; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--surface); }
-  .tv-stand { width: 26%; height: 14px; margin: 0 auto; background: linear-gradient(#1c2027, #0b0d11); border-radius: 0 0 10px 10px; }
-  .tv-shadow { width: 60%; height: 30px; margin: -6px auto 0; background: radial-gradient(rgba(0, 0, 0, .6), transparent 70%); }
+  .shot, .pan { position: relative; container-type: inline-size; }
+  .tv { --u: calc(100cqw / var(--cw)); position: absolute; inset: 0; pointer-events: none; }
+  .at, .slide { position: absolute; }
+  .at { left: calc((var(--x) - var(--cx)) * var(--u)); top: calc((var(--y) - var(--cy)) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); }
+  .shot img.at { width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); }
 
-  /* Sections */
-  section { padding: 120px 0; }
-  .section-head { text-align: center; max-width: 720px; margin: 0 auto 64px; }
-  .kicker { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; }
-  h2 { font-size: clamp(34px, 4.6vw, 54px); line-height: 1.08; letter-spacing: -.03em; margin: 12px 0 16px; font-weight: 800; }
-  .section-head p { color: var(--muted); font-size: 19px; margin: 0; }
+  .stage { position: relative; isolation: isolate; }
+  .glow { position: absolute; z-index: -1; inset: -12% -9%; opacity: 0; transition: opacity 1s; background: radial-gradient(closest-side, var(--c), transparent); }
+  .glow.on { opacity: .55; }
+  .pause { position: absolute; right: 0; top: calc(100% + 8px); padding: 8px 16px; min-height: 40px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--soft); font: inherit; font-size: 15px; cursor: pointer; }
+  .pause:hover { color: var(--text); }
+  .arts, .bands, .arts picture, .bands picture, .curve { position: absolute; inset: 0; }
+  .arts { isolation: isolate; }
+  .bands { --band: linear-gradient(transparent calc((648 - var(--cy)) * var(--u)), #000 calc((660 - var(--cy)) * var(--u)) calc((870 - var(--cy)) * var(--u)), transparent calc((882 - var(--cy)) * var(--u))); -webkit-mask: var(--band); mask: var(--band); }
 
-  /* "Nothing else" strip */
-  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .pillar {
-    padding: 30px; border-radius: var(--radius); border: 1px solid var(--line);
-    background: linear-gradient(180deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, .01));
+  .still { clip-path: inset(0 0 0 calc(210 * var(--u))); }
+  /* The page slides but its artwork stays: only the texts, the row and the bar are let through. */
+  .slide {
+    inset: 0; --m: linear-gradient(90deg, #000 calc((1050 - var(--cx)) * var(--u)), transparent calc((1190 - var(--cx)) * var(--u))), linear-gradient(transparent calc((645 - var(--cy)) * var(--u)), #000 calc((660 - var(--cy)) * var(--u))), linear-gradient(#000 calc((125 - var(--cy)) * var(--u)), transparent calc((140 - var(--cy)) * var(--u)));
+    -webkit-mask: var(--m); mask: var(--m);
   }
-  .pillar .icon {
-    width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 18px;
-    background: rgba(242, 95, 92, .12); color: var(--accent);
-  }
-  .pillar .icon svg { width: 22px; height: 22px; }
-  .pillar h3 { margin: 0 0 6px; font-size: 20px; letter-spacing: -.01em; }
-  .pillar p { margin: 0; color: var(--muted); font-size: 16px; }
+  .bit { background: url(images/apps-bits.webp) calc(var(--bit) * -1 * var(--u)) 0 / calc(792 * var(--u)) auto no-repeat; }
+  .pulse { opacity: 0; border: calc(4 * var(--u)) solid #fff; border-radius: calc(28 * var(--u)); }
+  .count { overflow: hidden; }
+  .count i { display: block; aspect-ratio: 230 / 4550; background: url(images/weather-count.webp) 0 0 / 100% 100%; }
 
-  /* Feature rows */
-  .features { display: grid; gap: 120px; }
-  .feature { display: grid; grid-template-columns: 1fr 1.35fr; gap: 64px; align-items: center; }
-  .feature:nth-child(even) { grid-template-columns: 1.35fr 1fr; }
-  .feature:nth-child(even) .feature-text { order: 2; }
-  .feature-text h3 { font-size: clamp(28px, 3.2vw, 38px); line-height: 1.12; letter-spacing: -.025em; margin: 10px 0 14px; }
-  .feature-text p { color: var(--muted); margin: 0 0 18px; font-size: 18px; }
-  .feature-text ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; color: var(--soft); font-size: 16px; }
-  .feature-text li { display: flex; gap: 10px; align-items: flex-start; }
-  .feature-text li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-top: 10px; }
-  .shot {
-    position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line);
-    box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .85);
-  }
-  .shot img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
-  .shot:hover img { transform: scale(1.025); }
+  .wait { opacity: 0; transform: translateY(24px); }
+  .eased { transition: opacity .6s ease-out, transform .7s cubic-bezier(.2, .7, .2, 1); }
 
-  /* Small gallery */
-  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 120px; }
-  .gallery figure { margin: 0; }
-  .gallery figcaption { margin-top: 14px; color: var(--muted); font-size: 15px; }
-  .gallery figcaption strong { color: var(--text); font-weight: 600; }
+  section { padding: 112px 0 0; }
+  .feature { display: grid; grid-template-columns: 1fr 1.9fr; gap: 56px; align-items: center; }
+  .feature.flip { grid-template-columns: 1.9fr 1fr; }
+  .feature.flip .text { order: 2; }
+  .text p + p { margin-top: 14px; }
 
-  /* Privacy */
+  .discover .intro { max-width: 680px; margin-bottom: 40px; }
+  .discover .more { margin-top: 40px; }
+  .points { display: grid; gap: 24px; }
+  .note { font-size: 16px; padding-top: 20px; border-top: 1px solid var(--line); }
 
-  /* Install */
-  .install-grid { display: grid; grid-template-columns: 1fr; }
-  .install-grid > * { min-width: 0; }
-  .card {
-    position: relative; padding: 36px; border-radius: 22px; border: 1px solid var(--line);
-    background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .015));
-  }
-  .card.glow { border-color: rgba(242, 95, 92, .35); box-shadow: 0 30px 90px -40px rgba(242, 95, 92, .5); }
-  .card h3 { margin: 0 0 8px; font-size: 24px; letter-spacing: -.015em; }
-  .card > p { color: var(--muted); margin: 0 0 22px; }
-  .steps { counter-reset: s; list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 14px; }
-  .steps li { counter-increment: s; display: flex; gap: 14px; color: var(--soft); font-size: 16px; }
+  .narrow { max-width: 760px; }
+  .steps { margin: 32px 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 18px; color: var(--soft); }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 30px 1fr; gap: 16px; }
   .steps li::before {
-    content: counter(s); flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
-    font-size: 13px; font-weight: 700; background: rgba(255, 255, 255, .07); color: var(--text);
+    content: counter(step); width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+    font-size: 15px; font-weight: 700; background: var(--surface); color: var(--text);
   }
-  .needs { margin-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .need { padding: 20px 22px; border-radius: 16px; border: 1px solid var(--line); color: var(--muted); font-size: 15px; }
-  .need strong { display: block; color: var(--text); font-size: 16px; margin-bottom: 2px; }
-  .undo {
-    margin-top: 24px; display: flex; gap: 20px; align-items: center; padding: 24px 28px; border-radius: 18px;
-    border: 1px solid var(--line); background: rgba(127, 196, 255, .05);
-  }
-  .undo .icon { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: rgba(127, 196, 255, .12); color: var(--cool); }
-  .undo .icon svg { width: 22px; height: 22px; }
-  .undo p { margin: 0; color: var(--muted); }
-  .undo strong { color: var(--text); }
-  .undo code { font: 14px var(--mono); color: var(--soft); }
+  .steps strong { color: var(--text); }
 
-  /* FAQ */
-  .faq { max-width: 820px; margin: 0 auto; display: grid; gap: 12px; }
-  details { border: 1px solid var(--line); border-radius: 16px; background: rgba(255, 255, 255, .02); transition: background .2s, border-color .2s; }
-  details[open] { background: rgba(255, 255, 255, .04); border-color: rgba(255, 255, 255, .14); }
-  summary {
-    list-style: none; cursor: pointer; padding: 20px 24px; font-weight: 600; font-size: 18px;
-    display: flex; justify-content: space-between; align-items: center; gap: 16px;
-  }
+  details { border-top: 1px solid var(--line); }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary { list-style: none; cursor: pointer; padding: 20px 0; font-weight: 600; display: flex; justify-content: space-between; gap: 20px; }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; font-weight: 400; font-size: 26px; line-height: 1; color: var(--muted); transition: transform .25s; }
-  details[open] summary::after { transform: rotate(45deg); }
-  details p { margin: 0; padding: 0 24px 22px; color: var(--muted); }
-  details code { font: 14px var(--mono); color: var(--soft); }
+  summary::after { content: "+"; font-size: 26px; line-height: 1; font-weight: 400; color: var(--muted); }
+  details[open] summary::after { content: "–"; }
+  details p { padding-bottom: 22px; }
 
-  /* Final CTA */
-  .final { text-align: center; padding: 120px 0 140px; position: relative; isolation: isolate; }
-  .final::before {
-    content: ""; position: absolute; z-index: -1; inset: 10% 20%; border-radius: 50%; filter: blur(100px);
-    background: radial-gradient(rgba(242, 95, 92, .3), transparent 70%);
-  }
-  .final h2 { margin-bottom: 28px; }
-
-  footer { border-top: 1px solid var(--line); padding: 36px 0; color: var(--muted); font-size: 14px; }
-  footer .wrap { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
-  footer .links { display: flex; gap: 22px; margin-left: auto; }
-  footer a { text-decoration: none; }
-  footer a:hover { color: var(--text); }
-
-  /* Reveal on scroll (only when JS is on) */
-  .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1); }
-  .js .reveal.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .js .reveal, .tv-screen { opacity: 1; transform: none; transition: none; }
-    .shot:hover img, .btn-primary:hover { transform: none; }
-  }
+  footer { border-top: 1px solid var(--line); margin-top: 112px; padding: 32px 0; color: var(--muted); font-size: 15px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  footer span { margin-right: auto; }
+  footer a { padding: 4px 0; }
 
   @media (max-width: 900px) {
-    nav ul { display: none; }
-    nav .btn { margin-left: auto; }
-    section { padding: 88px 0; }
-    .pillars, .needs { grid-template-columns: 1fr; }
-    .feature, .feature:nth-child(even) { grid-template-columns: 1fr; gap: 28px; }
-    .feature:nth-child(even) .feature-text { order: 0; }
-    .features { gap: 88px; }
-    .gallery { grid-template-columns: 1fr; margin-top: 88px; }
-    .card { padding: 28px; }
-    .hero { padding-top: 64px; }
-    .tv { margin-top: 48px; }
-    footer .links { margin-left: 0; }
+    .feature, .feature.flip { grid-template-columns: 1fr; gap: 28px; }
+    .feature.flip .text { order: 0; }
   }
+  @media (max-width: 700px) {
+    .wrap { width: calc(100% - 32px); }
+    .shot { margin-inline: -16px; border-inline: 0; border-radius: 0; }
+    nav .wrap { gap: 20px; }
+    .hero { padding-top: 52px; }
+    .hero .soon { margin-bottom: 40px; }
+    section { padding-top: 80px; }
+    .discover .intro, .discover .more { margin-block: 28px; }
+    footer { margin-top: 80px; }
+  }
+  /* Phones: the TV's screen is wider than its frame and slides from left to right while the frame is
+     whole in sight, below the menu, with a rest at each end. --pan turns it on: with CSS alone, or
+     with the script in the head. Its height leaves room to scroll on any phone. */
+  @media (max-width: 700px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+    .slides { --pan: 1; }
+    @supports (animation-timeline: view()) { :root { --pan: 1; } }
+    .shot { --vh: 1vh; overflow: clip; view-timeline: --frame block; view-timeline-inset: 64px 0; }
+    @supports (height: 1svh) { .shot { --vh: 1svh; } }
+    .pan {
+      width: max(100%, var(--pan, 0) * 16 / 9 * min(42.2 * var(--vh) + 32.5vw - 44px, 104vw));
+      will-change: transform; animation: pan linear both; animation-timeline: --frame; animation-range: contain 16% contain 92%;
+    }
+    @keyframes pan { to { transform: translateX(calc(100cqw - 100%)); } }
+    @supports not (animation-timeline: view()) { .pan { animation: none; } }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="vesty-mark" viewBox="0 0 48 48"><defs><linearGradient id="vesty-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a73"/><stop offset="1" stop-color="#f25f5c"/></linearGradient></defs><rect width="48" height="48" rx="11" fill="#0e1116" stroke="rgba(255,255,255,.12)"/><path d="M12.5 12h7l4.5 15.5L28.5 12h7l-8 24h-7z" fill="url(#vesty-g)"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
-  <symbol id="i-noads" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M10 9.5v4.5l4-2.25z" fill="currentColor"/><path d="M8 21h8"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
-  <symbol id="i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
 </svg>
 
-<nav>
+<nav aria-label="Main">
   <div class="wrap">
-    <a class="logo" href="#top"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#vesty-mark"/></svg>Vesty</a>
-    <ul>
-      <li><a href="#features">Features</a></li>
-      <li><a href="#install">Install</a></li>
-      <li><a href="#faq">FAQ</a></li>
-    </ul>
-    <a class="btn btn-primary btn-sm" href="#install">Get Vesty</a>
+    <a class="logo" href="#top"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#vesty-mark"/></svg>Vesty</a>
+    <a href="#discover">Discover</a>
+    <a href="#install">Install</a>
+    <a href="#faq">FAQ</a>
   </div>
 </nav>
 
+<main>
 <header class="hero" id="top">
   <div class="wrap">
-    <span class="eyebrow"><span class="dot"></span>An ad-free home screen for Android TV</span>
-    <h1>Your library. <span class="grad">Nothing else.</span></h1>
-    <p class="lede">Vesty replaces your TV's home screen with your own media library: what you're watching, what's new, and your apps one press away. No ads, no sponsored rows, no tracking.</p>
-    <div class="ctas">
-      <a class="btn btn-primary" href="#install">Install Vesty <svg><use href="#i-arrow"/></svg></a>
-      <a class="btn btn-ghost" href="#faq">Read the FAQ</a>
-    </div>
-    <ul class="badges">
-      <li><svg><use href="#i-check"/></svg>No ads</li>
-      <li><svg><use href="#i-check"/></svg>No tracking</li>
-      <li><svg><use href="#i-check"/></svg>Android TV &amp; Google TV, 8.0+</li>
-    </ul>
-
-    <div class="tv reveal" id="tv">
-      <div class="tv-screen">
-        <img src="images/home.webp" width="800" height="450" alt="Vesty's home screen: moving through Continue Watching and Recently Added, the background art, details and colours change with each focused title">
+    <h1>An ad-free home screen for your Plex library</h1>
+    <p>For Android TV and Google TV. Press Home and see what you're watching, what's new and your apps.</p>
+    <a class="btn" href="#install">How to install</a>
+    <p class="soon">Coming soon to Google Play</p>
+      <div class="stage">
+        <i class="glow" style="--c:#8a6a45"></i><i class="glow on" style="--c:#a0683c"></i><i class="glow" style="--c:#2f7d96"></i>
+      <div class="shot" id="hero-shot">
+        <div class="pan"><picture>
+          <source media="(max-width: 700px) and (orientation: portrait)" srcset="images/hero.webp 1280w, images/hero-large.webp 1920w" sizes="185vw"><img src="images/hero.webp" width="1280" height="720" fetchpriority="high" alt="Vesty's home screen: Cowboy Bebop's artwork, episode and minutes left, above the Continue Watching and Recently Added rows">
+        </picture></div>
+        <template><div class="tv">
+          <div class="arts"><picture><source media="(max-width: 700px) and (orientation: portrait)" srcset="images/hero-1.webp 1280w, images/hero-1-large.webp 1920w" sizes="185vw"><img src="images/hero-1.webp" alt=""></picture><picture><source media="(max-width: 700px) and (orientation: portrait)" srcset="images/hero.webp 1280w, images/hero-large.webp 1920w" sizes="185vw"><img src="images/hero.webp" alt=""></picture><picture><source media="(max-width: 700px) and (orientation: portrait)" srcset="images/hero-3.webp 1280w, images/hero-3-large.webp 1920w" sizes="185vw"><img src="images/hero-3.webp" alt=""></picture></div>
+          <div class="bands"><picture><source media="(max-width: 700px) and (orientation: portrait)" srcset="images/hero-1.webp 1280w, images/hero-1-large.webp 1920w" sizes="185vw"><img src="images/hero-1.webp" alt=""></picture><picture><source media="(max-width: 700px) and (orientation: portrait)" srcset="images/hero.webp 1280w, images/hero-large.webp 1920w" sizes="185vw"><img src="images/hero.webp" alt=""></picture><picture><source media="(max-width: 700px) and (orientation: portrait)" srcset="images/hero-3.webp 1280w, images/hero-3-large.webp 1920w" sizes="185vw"><img src="images/hero-3.webp" alt=""></picture></div>
+        </div></template>
       </div>
-      <div class="tv-stand"></div>
-      <div class="tv-shadow"></div>
-    </div>
+        <button class="pause" type="button" hidden>Pause</button>
+      </div>
   </div>
 </header>
 
-<section id="why">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="kicker">Why Vesty</span>
-      <h2>A home screen that's actually yours.</h2>
-      <p>The stock home screen is a storefront. Vesty is a front door to what you already own.</p>
+<section id="features">
+  <div class="wrap feature">
+    <div class="text">
+      <h2>Your library comes first</h2>
+      <p>Continue Watching, Recently Added and your Plex Watchlist, with a tab for each library. Your rows still show when your server is off.</p>
     </div>
-    <div class="pillars">
-      <div class="pillar reveal">
-        <div class="icon"><svg><use href="#i-play"/></svg></div>
-        <h3>Your library first</h3>
-        <p>Continue Watching and Recently Added the moment the TV turns on, with a tab for every library.</p>
+      <div class="shot"><div class="pan"><picture>
+          <source media="(max-width: 900px)" srcset="images/library-whole.webp 1280w, images/library-large.webp 1920w" sizes="(max-width: 700px) and (orientation: portrait) 185vw, 100vw" width="1280" height="720">
+          <img src="images/library.webp" width="1098" height="750" loading="lazy" alt="The Movies tab: 42 minutes left of Spider-Man: Across the Spider-Verse, and the Continue Watching and Recently Added rows">
+        </picture></div></div>
+  </div>
+</section>
+
+<section class="discover" id="discover">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Discover what to watch next</h2>
+      <p>See what's trending, what's coming soon, and what's new and popular on each streaming platform in your country.</p>
+    </div>
+      <div class="shot" id="discover-shot">
+        <div class="pan"><picture>
+          <source media="(max-width: 900px)" srcset="images/discover-whole.webp 1280w, images/discover-large.webp 1920w" sizes="(max-width: 700px) and (orientation: portrait) 185vw, 100vw" width="1280" height="720">
+          <img src="images/discover.webp" width="1474" height="784" loading="lazy" alt="The Discover tab: Avengers: Doomsday, not in the library, the Trending today row, where each title says Ask for it, and the Streaming platforms">
+        </picture></div>
+        <template><div class="tv">
+          <img class="at" style="--x:0;--y:0;--w:1920;--h:1080" src="images/discover-plate.webp" alt="">
+          <img class="at row" style="--x:80;--y:660;--w:1840;--h:210" src="images/discover-row-1.webp" alt="">
+          <img class="at row" style="--x:80;--y:957;--w:1840;--h:123" src="images/discover-row-2.webp" alt="">
+        </div></template>
       </div>
-      <div class="pillar reveal">
-        <div class="icon"><svg><use href="#i-noads"/></svg></div>
-        <h3>Nothing else</h3>
-        <p>No ads and no sponsored rows. Just your shows, your movies and your apps.</p>
+    <div class="feature flip more">
+      <div class="text points">
+        <div><h3>More like this</h3><p>Open a title for similar ones and its trailer.</p></div>
+        <div><h3>Ask for what's missing</h3><p>If a title isn't in your library, ask your server's owner for it.</p></div>
+        <p class="note">All of this needs <a href="https://seerr.dev">Seerr</a>, a separate server that you or your Plex server's owner runs. The rest of Vesty works without it.</p>
       </div>
-      <div class="pillar reveal">
-        <div class="icon"><svg><use href="#i-lock"/></svg></div>
-        <h3>Private by design</h3>
-        <p>No account but your media server's, no analytics, and you never hand over your password.</p>
-      </div>
+      <div class="shot"><div class="pan"><picture>
+          <source media="(max-width: 900px)" srcset="images/title-whole.webp 1280w, images/title-large.webp 1920w" sizes="(max-width: 700px) and (orientation: portrait) 185vw, 100vw" width="1280" height="720">
+          <img src="images/title.webp" width="1034" height="560" loading="lazy" alt="Avengers: Doomsday: the Ask for this movie and Trailer buttons, and a row of similar films">
+        </picture></div></div>
     </div>
   </div>
 </section>
 
-<section id="features" style="padding-top: 40px">
-  <div class="wrap">
-    <div class="features">
-      <div class="feature">
-        <div class="feature-text reveal">
-          <span class="kicker">Your library</span>
-          <h3>Every title, at TV scale.</h3>
-          <p>Big artwork that changes with each title you land on, and the screen's colours follow it.</p>
-          <ul>
-            <li>Continue Watching and Recently Added on Home</li>
-            <li>A tab per library, then everything A–Z</li>
-            <li>Search across your whole server</li>
-            <li>Rows still show when the server is off</li>
-          </ul>
-        </div>
-        <div class="shot reveal"><img src="images/library.jpg" width="1000" height="562" loading="lazy" alt="The Movies tab: the focused film's title art, rating, length, synopsis and time left, above its Continue Watching and Recently Added rows"></div>
-      </div>
-
-      <div class="feature">
-        <div class="feature-text reveal">
-          <span class="kicker">Shows</span>
-          <h3>Pick up right where you left off.</h3>
-          <p>A show page with one button to resume, season pills, and every episode a click away. Titles play in the Plex app.</p>
-          <ul>
-            <li>Resume the next episode in one press</li>
-            <li>Jump between seasons</li>
-          </ul>
-        </div>
-        <div class="shot reveal"><img src="images/show.jpg" width="1000" height="562" loading="lazy" alt="A show page from the Anime library: Cowboy Bebop's title, year, rating and synopsis over its artwork, a focused Play button and its first episodes"></div>
-      </div>
-
-      <div class="feature">
-        <div class="feature-text reveal">
-          <span class="kicker">Apps &amp; weather</span>
-          <h3>Everything else, one press away.</h3>
-          <p>Press the Home button and your most used apps slide in from the left, the top one ready to open. Left again brings out the rest. Press Up and the weather comes down over the artwork.</p>
-          <ul>
-            <li>Your apps, ordered by how often you open them</li>
-            <li>A full weather screen, hour by hour</li>
-          </ul>
-        </div>
-        <div class="shot reveal"><img src="images/apps.jpg" width="1000" height="562" loading="lazy" alt="After the Home button: the most used apps in a column on the left, Plex at the top, and the home screen slid aside to make room"></div>
-      </div>
+<section id="apps">
+  <div class="wrap feature">
+    <div class="text">
+      <h2>Your apps, one press away</h2>
+      <p>Press Home for the apps you open most. Press OK to open the top one.</p>
     </div>
+      <div class="shot" id="apps-shot">
+        <div class="pan"><picture>
+          <source media="(max-width: 900px)" srcset="images/apps-whole.webp 1280w, images/apps-large.webp 1920w" sizes="(max-width: 700px) and (orientation: portrait) 185vw, 100vw" width="1280" height="720">
+          <img src="images/apps.webp" width="1118" height="920" loading="lazy" alt="The apps column below its button: Plex, selected and named, Netflix, YouTube, Disney+, Prime Video and HBO Max, beside the home screen">
+        </picture></div>
+        <template><div class="tv">
+          <img class="at" style="--x:0;--y:0;--w:1920;--h:1080" src="images/apps-under.webp" alt="">
+          <img class="at rest still" style="--x:0;--y:0;--w:1920;--h:1080" src="images/apps-rest.webp" alt="">
+          <div class="slide"><img class="at" style="--x:-112;--y:0;--w:1920;--h:1080" src="images/apps-under.webp" alt=""><img class="at rest" style="--x:0;--y:0;--w:1920;--h:1080" src="images/apps-rest.webp" alt=""></div>
+          <i class="at start" style="--x:89;--y:42;--w:231;--h:784"></i>
+          <i class="at pulse" style="--x:96;--y:42;--w:76;--h:76"></i>
+          <i class="at bit button" data-src="images/apps-bits.webp" style="--x:96;--y:42;--w:76;--h:76;--bit:0"></i><i class="at bit icon" style="--x:89;--y:245;--w:90;--h:90;--bit:84"></i><i class="at bit icon" style="--x:98;--y:354;--w:72;--h:72;--bit:182"></i><i class="at bit icon" style="--x:98;--y:454;--w:72;--h:72;--bit:262"></i><i class="at bit icon" style="--x:98;--y:554;--w:72;--h:72;--bit:342"></i><i class="at bit icon" style="--x:98;--y:654;--w:72;--h:72;--bit:422"></i><i class="at bit icon" style="--x:98;--y:754;--w:72;--h:72;--bit:502"></i><i class="at bit label" style="--x:198;--y:261;--w:119;--h:58;--bit:582"></i><i class="at bit label" style="--x:96;--y:838;--w:76;--h:76;--bit:709"></i>
+        </div></template>
+      </div>
+  </div>
+</section>
 
-    <div class="gallery">
-      <figure class="reveal">
-        <div class="shot"><img src="images/weather.jpg" width="1000" height="562" loading="lazy" alt="The weather over the home screen's darkened artwork: mainly clear at 7°, details, today's temperature curve and a strip of seven days"></div>
-        <figcaption><strong>The weather.</strong> The week, hour by hour, over the artwork you were looking at.</figcaption>
-      </figure>
-      <figure class="reveal">
-        <div class="shot"><img src="images/library-all.jpg" width="1000" height="562" loading="lazy" alt="Further down the Movies tab: All movies, with filters for unwatched and by decade, a grid of posters and an A to Z index down the right"></div>
-        <figcaption><strong>Everything, A–Z.</strong> Filter by decade or what you haven't seen, or jump to a letter.</figcaption>
-      </figure>
+<section id="weather">
+  <div class="wrap feature flip">
+    <div class="text">
+      <h2>The weather, beside the clock</h2>
+      <p>Press OK on it for the next seven days, hour by hour.</p>
     </div>
+      <div class="shot" id="weather-shot">
+        <div class="pan"><picture>
+          <source media="(max-width: 900px)" srcset="images/weather-whole.webp 1280w, images/weather-large.webp 1920w" sizes="(max-width: 700px) and (orientation: portrait) 185vw, 100vw" width="1280" height="720">
+          <img src="images/weather.webp" width="1122" height="641" loading="lazy" alt="The weather: 34° now, the day's high and low, and its curve hour by hour">
+        </picture></div>
+        <template><div class="tv">
+          <img class="at" style="--x:0;--y:0;--w:1920;--h:1080" src="images/weather-plate.webp" alt="">
+          <picture class="curve"><source media="(max-width: 900px)" srcset="images/weather-whole.webp 1280w, images/weather-large.webp 1920w" sizes="(max-width: 700px) and (orientation: portrait) 185vw, 100vw"><img src="images/weather.webp" alt=""></picture>
+          <div class="at count" style="--x:360;--y:200;--w:230;--h:130"><i data-src="images/weather-count.webp"></i></div>
+        </div></template>
+      </div>
+  </div>
+</section>
+
+<section id="search">
+  <div class="wrap feature">
+    <div class="text">
+      <h2>Find a title fast</h2>
+      <p>Search by typing, or by voice on TVs that support it. Or browse by decade or from A to Z.</p>
+    </div>
+      <div class="shot"><div class="pan"><picture>
+          <source media="(max-width: 900px)" srcset="images/search-whole.webp 1280w, images/search-large.webp 1920w" sizes="(max-width: 700px) and (orientation: portrait) 185vw, 100vw" width="1280" height="720">
+          <img src="images/search.webp" width="1255" height="624" loading="lazy" alt="A search for Harry Potter: the microphone, the text box, and the films found, with their titles and years">
+        </picture></div></div>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap narrow">
+    <h2>No ads. No sponsored rows. No tracking.</h2>
+    <p>Vesty has no analytics, and its developer receives no data. <a href="privacy.html">Privacy policy</a></p>
   </div>
 </section>
 
 <section id="install">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="kicker">Install</span>
-      <h2>A few minutes, from the TV.</h2>
-      <p>Coming soon to Google Play. Then sign in, and make Vesty your Home screen.</p>
-    </div>
-
-    <div class="install-grid">
-      <div class="card glow reveal">
-        <ol class="steps">
-          <li><span><strong>Coming soon to Google Play.</strong></span></li>
-          <li><span>Open Vesty from the end of your Apps and sign in at plex.tv/link.</span></li>
-          <li><span>Select ⚙ at the top right → <strong>Make Vesty the Home screen</strong>, choose <strong>Agree</strong>, and turn on <strong>Vesty Home button</strong> in Accessibility.</span></li>
-        </ol>
-      </div>
-    </div>
-
-    <div class="needs">
-      <div class="need reveal"><strong>An Android TV or Google TV</strong>TV or streaming box, Android 8.0 or newer.</div>
-      <div class="need reveal"><strong>A media server</strong>Plex, with the Plex app on the TV for playback.</div>
-      <div class="need reveal"><strong>No computer</strong>Everything happens on the TV, with the remote.</div>
-    </div>
-
-    <div class="undo reveal">
-      <div class="icon"><svg><use href="#i-undo"/></svg></div>
-      <p><strong>Changed your mind?</strong> Uninstall Vesty from the TV's Settings → Apps and your original home screen comes back.</p>
-    </div>
+  <div class="wrap narrow">
+    <h2>Set it up from your TV</h2>
+    <p>You need an Android TV or Google TV, a Plex server (yours or one shared with you) and the Plex app.</p>
+    <ol class="steps">
+      <li><span><strong>Install Vesty from Google Play.</strong> Coming soon.</span></li>
+      <li><span><strong>Open it, choose Plex and scan the QR code</strong>, or enter the code at plex.tv/link. No server yet? Try the demo.</span></li>
+      <li><span><strong>Choose Set it up, then Agree</strong>, and turn on Vesty Home button in Accessibility. Now Home on the remote opens Vesty.</span></li>
+    </ol>
+    <p>Languages: English, Spanish, German, Portuguese (Brazil and Portugal) and Simplified Chinese.</p>
   </div>
 </section>
 
-<section id="faq" style="padding-top: 40px">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="kicker">FAQ</span>
-      <h2>Questions, answered.</h2>
-    </div>
-    <div class="faq">
-      <details class="reveal"><summary>Will it work on my TV?</summary><p>Any Android TV or Google TV, TV or streaming box, with Android 8.0 or newer.</p></details>
-      <details class="reveal"><summary>Which media servers does it work with?</summary><p>Plex. Vesty is built so other servers can be added.</p></details>
-      <details class="reveal"><summary>Do I give Vesty my Plex password?</summary><p>No. You sign in with a code at plex.tv/link, and titles play in the Plex app.</p></details>
-      <details class="reveal"><summary>Can I ask for a movie or show I don't have?</summary><p>Yes, if your server's owner runs Seerr. Connect it in ⚙ → Connect Seerr, and a Discover tab shows what's popular and lets you ask the owner for what's missing. Without it, Vesty shows only your library.</p></details>
-      <details class="reveal"><summary>What does it connect to?</summary><p>Only plex.tv (sign-in, finding your servers), your Plex server over HTTPS, and for the weather Open-Meteo (the place you set, or a city guessed from your TV's time zone). Version 0.3.31 and earlier guess it with ipapi.co, from your internet address. If you connect Seerr, also that server and image.tmdb.org, for its posters, and YouTube when you play a trailer. No analytics, no tracking. Uninstalling Vesty or signing out deletes the token, rows and images from the TV.</p></details>
-      <details class="reveal"><summary>Can I go back to my old home screen?</summary><p>Yes. Uninstall Vesty from Settings → Apps. Vesty never disables anything on the TV, so your old home screen comes straight back. To keep Vesty as an app, turn off Vesty Home button in Settings → Accessibility instead.</p></details>
-      <details class="reveal"><summary>Can I use a server a friend shares with me?</summary><p>Yes: Menu → Vesty settings → Plex server.</p></details>
+<section id="faq">
+  <div class="wrap narrow">
+    <h2>Questions</h2>
+    <div>
+      <details><summary>Will it work on my TV?</summary><p>Any Android TV or Google TV, TV or streaming box, with Android 8.0 or newer.</p></details>
+      <details><summary>Do I give Vesty my Plex password?</summary><p>No. You sign in with a code at plex.tv/link, and titles play in the Plex app.</p></details>
+      <details><summary>Can I use a server a friend shares with me?</summary><p>Yes. Choose it in ⚙ → Media server → Server.</p></details>
+      <details><summary>Can I ask for a movie or show I don't have?</summary><p>Yes, if your server's owner runs Seerr. Add its address in ⚙ → Discover.</p></details>
+      <details><summary>What does Vesty connect to?</summary><p>Only Plex, your own server and Open-Meteo, for the weather. If you use Seerr, also Seerr, TMDB for pictures and YouTube for trailers. More in the <a href="privacy.html">privacy policy</a>.</p></details>
+      <details><summary>Can I go back to my old home screen?</summary><p>Yes. Uninstall Vesty and it comes straight back.</p></details>
+      <details><summary>Why does Vesty use an accessibility service?</summary><p>So that Home on the remote opens Vesty. It doesn't read your screen and sends nothing. You can turn it off in Settings → Accessibility.</p></details>
     </div>
   </div>
 </section>
-
-<section class="final">
-  <div class="wrap reveal">
-    <h2>Make your TV yours again.</h2>
-    <div class="ctas">
-      <a class="btn btn-primary" href="#install">Install Vesty</a>
-      <a class="btn btn-ghost" href="mailto:pedrograudev@gmail.com">Contact</a>
-    </div>
-  </div>
-</section>
+</main>
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="#top"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#vesty-mark"/></svg>Vesty</a>
-    <span>© 2026 pedrograu. Not affiliated with Plex or Google.</span>
-    <div class="links">
-      <a href="privacy.html">Privacy</a>
-      <a href="mailto:pedrograudev@gmail.com">Contact</a>
-    </div>
+    <span>© 2026 pedrograu. Not affiliated with Plex, Google, Seerr or TMDB.</span>
+    <a href="privacy.html">Privacy</a>
+    <a href="mailto:pedrograudev@gmail.com">Contact</a>
   </div>
 </footer>
-
 <script>
-  if ("IntersectionObserver" in window) document.documentElement.classList.add("js");
+(() => {
+  // Without this script, or with animations turned off, every picture is still and complete.
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  if (still.matches || !CSS.supports("width", "1cqw") || !Element.prototype.animate) return;
+  still.addEventListener("change", () => location.reload());
 
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-    }
-  }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
-  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+  const px = (n) => `calc(${n} * var(--u))`;
+  const phone = matchMedia("(max-width: 700px) and (orientation: portrait)");
+  const wait = (ms) => new Promise((go) => setTimeout(go, ms));
+  const seen = (el, options) => new Promise((go) => new IntersectionObserver((es, io) => {
+    if (es.some((e) => e.isIntersecting)) { io.disconnect(); go(); }
+  }, options).observe(el));
+
+  // A frame's layers, once they are loaded.
+  async function layers(frame) {
+    const copy = document.importNode($("template", frame).content, true), tv = $(".tv", copy);
+    await Promise.all([...$$("img", copy), ...$$("[data-src]", copy).map((el) => Object.assign(new Image(), { src: el.dataset.src }))].map((i) => i.decode()));
+    return tv;
+  }
+
+  // Plays a frame's moves each time it comes into view: ready again once it has left the screen.
+  // With a start, phones wait until that part of the picture is in sight, as the rest slides past.
+  function replay(frame, tv, moves, delay, start) {
+    let turn = 0, ready = true, fade;
+    const rewind = () => { turn++; ready = true; fade?.cancel(); moves.forEach((m) => { m.pause(); m.currentTime = 0; }); };
+    const play = async (delay) => {
+      const mine = ++turn;
+      ready = false;
+      await wait(delay);
+      if (mine !== turn) return;
+      moves.forEach((m) => m.play());
+      await Promise.all(moves.map((m) => m.finished));
+      if (mine === turn) fade = tv.animate({ opacity: [1, 0] }, { duration: 180, fill: "forwards" });
+    };
+    rewind();
+    const box = frame.getBoundingClientRect();
+    // Loaded with the picture already in sight: they fade in, so nothing jumps.
+    if (box.top < innerHeight && box.bottom > 0) tv.animate({ opacity: [0, 1] }, { duration: 200 });
+    $(".pan", frame).append(tv);
+    new IntersectionObserver((all) => {
+      const e = all[all.length - 1];
+      if (!e.isIntersecting) rewind();
+      else if (ready && !(start && phone.matches) && (e.intersectionRatio >= .5 || e.intersectionRect.height >= innerHeight * .5)) play(delay);
+    }, { threshold: [0, .15, .3, .5] }).observe(frame);
+    if (start) new IntersectionObserver((all) => {
+      if (ready && phone.matches && all[all.length - 1].intersectionRatio >= .65) play(0);
+    }, { threshold: .65 }).observe(start);
+  }
+
+  // Pictures ease in, once.
+  for (const el of $$("section .shot")) {
+    if (el.getBoundingClientRect().top < innerHeight) continue;
+    el.classList.add("wait");
+    seen(el, { threshold: .08 }).then(() => { el.classList.add("eased"); el.classList.remove("wait"); });
+  }
+
+  // Hero: Right, Right, Left, Left along Continue Watching. The focused card and its row go first, then the artwork.
+  const ROW = [0, 0, 248], ORDER = [1, 2, 1, 0];
+  async function hero() {
+    const frame = $("#hero-shot"), button = $(".pause"), glows = $$(".glow");
+    let step = 0, timer, paused = false, visible = false, since = 0, z = 1, run = () => {};
+    new IntersectionObserver((all) => { visible = all[all.length - 1].isIntersecting; since = performance.now(); run(); }, { threshold: .25 }).observe(frame);
+    const tv = await layers(frame);
+    const arts = $$(".arts picture", tv), bands = $$(".bands picture", tv);
+    for (const all of [arts, bands]) all.forEach((el, i) => { el.style.opacity = i === 1 ? 1 : 0; });
+    $(".pan", frame).append(tv);
+    const show = (all, i, from, timing) => {
+      all[i].style.zIndex = ++z; all[i].style.opacity = 1;
+      if (from) all[i].animate({ transform: [`translateX(${px(from)})`, "none"] }, { ...timing, duration: 300 });
+      all[i].animate({ opacity: [0, 1] }, { fill: "backwards", ...timing })
+        .finished.then(() => all.forEach((el, k) => { if (k !== i) el.style.opacity = 0; }));
+    };
+    const go = () => {
+      const was = ORDER[step], now = ORDER[step = (step + 1) % ORDER.length], by = ROW[now] - ROW[was];
+      const ease = { duration: 160, easing: "cubic-bezier(.4, 0, .2, 1)" };
+      bands[was].animate({ transform: ["none", `translateX(${px(-by)})`] }, { ...ease, duration: 300 });
+      show(bands, now, by, ease);
+      show(arts, now, 0, { duration: 550, delay: 450, easing: "ease-in-out" });
+      setTimeout(() => glows.forEach((g, i) => g.classList.toggle("on", i === now)), 450);
+    };
+    // The first change comes 1.5 s after the picture is seen, the next ones every 3.6 s.
+    run = () => {
+      clearTimeout(timer);
+      const next = (ms) => { timer = setTimeout(() => { go(); next(3600); }, ms); };
+      if (!paused && visible && !document.hidden) next(Math.max(300, 1500 - (performance.now() - since)));
+    };
+    button.hidden = false;
+    button.onclick = () => { paused = !paused; button.textContent = paused ? "Play" : "Pause"; since = performance.now(); run(); };
+    document.addEventListener("visibilitychange", () => { since = performance.now(); run(); });
+    run();
+  }
+
+  // Apps: the app's own movement and times. They fly from the button at the top left to the column.
+  async function apps() {
+    const frame = $("#apps-shot"), tv = await layers(frame), icons = $$(".icon", tv), labels = $$(".label", tv), slide = $(".slide", tv);
+    const fall = (t) => t >= 1 ? 1 : 1 - Math.exp(-6.2 * t) * Math.cos(7.2 * t) * (1 - .15 * t);
+    const flight = (row) => Array.from({ length: 31 }, (_, k) => {
+      const t = k / 30, inButton = row < 4, across = 1 - (1 - Math.min(1, t * 1.5)) ** 3, f = fall(t);
+      const x = (inButton ? 28 * (row % 2 - .5) : 0) * (1 - across) + (18 + 5 * row) * Math.sin(Math.PI * t);
+      const y = ((inButton ? 28 * ((row >> 1) - .5) : 0) - 210 - 100 * row) * (1 - f), s0 = inButton ? (row ? .333 : .28) : .1;
+      return { transform: `translate(${px(x.toFixed(2))}, ${px(y.toFixed(2))}) scale(${(s0 + (1 - s0) * f).toFixed(3)})`, opacity: inButton ? 1 : Math.min(1, t * 5) };
+    });
+    const moves = icons.map((el, row) => el.animate(flight(row), { duration: 410, delay: 42 * row, fill: "both" }));
+    const open = { duration: 320, easing: "cubic-bezier(.4, 0, .2, 1)", fill: "both" };
+    moves.push(
+      ...labels.map((el) => el.animate({ opacity: [0, 0, 1], offset: [0, .75, 1] }, { duration: 410, fill: "both" })),
+      slide.animate({ transform: ["none", `translateX(${px(112)})`] }, open),
+      ...$$(".rest", tv).map((el) => el.animate({ opacity: [1, 0] }, open)),
+      $(".button", tv).animate([{ opacity: 1, transform: "none" }, { transform: "scale(.88)", offset: .25 }, { transform: "none", offset: .5 }, { opacity: 0, transform: "none" }], open),
+      $(".pulse", tv).animate([{ opacity: 0, transform: "none" }, { opacity: .8, offset: .5 }, { opacity: 0, transform: "scale(2.1)" }], open),
+    );
+    replay(frame, tv, moves, 700, $(".start", tv));
+  }
+
+  // Weather: the day's curve is drawn and the temperature counts up to its value.
+  async function weather() {
+    const frame = $("#weather-shot"), tv = await layers(frame), strip = $(".count i", tv), last = 34;
+    const cut = (right) => `inset(${px("(436 - var(--cy))")} ${right}% calc(100% - ${px("(667 - var(--cy))")}) 0)`;
+    const moves = [
+      $(".curve", tv).animate({ clipPath: [cut(100), cut(0)] }, { duration: 1900, easing: "cubic-bezier(.45, 0, .4, 1)", fill: "both" }),
+      strip.animate(Array.from({ length: last + 1 }, (_, n) => ({ transform: `translateY(${-100 * n / (last + 1)}%)`, offset: (n / last) ** 1.5, easing: "step-end" })), { duration: 1400, fill: "both" }),
+    ];
+    replay(frame, tv, moves, 350);
+  }
+
+  // Discover: the two rows glide in from the right, the second from further away. Not on phones, where the whole picture slides.
+  async function discover() {
+    if (phone.matches) return;
+    const frame = $("#discover-shot"), tv = await layers(frame);
+    replay(frame, tv, $$(".row", tv).map((row, i) => row.animate(
+      { transform: [`translateX(${36 + 20 * i}cqw)`, "none"] },
+      { duration: 1300, delay: 120 * i, easing: "cubic-bezier(.3, .1, .2, 1)", fill: "both" },
+    )), 200);
+  }
+
+  // A layer that doesn't load leaves the plain picture.
+  const quiet = (f) => f().catch(() => {});
+  addEventListener("load", () => setTimeout(() => [hero, apps, weather, discover].forEach(quiet), 300));
+})();
 </script>
 </body>
 </html>
