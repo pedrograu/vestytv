@@ -342,12 +342,12 @@
   <div class="wrap">
     <div class="intro">
       <h2>Discover what to watch next</h2>
-      <p>See what's trending, what's coming soon, and what's new and popular on each streaming platform in your country.</p>
+      <p>See what's popular, new and highly rated, a row picked from what you watch, and what's on each streaming platform in your country.</p>
     </div>
       <div class="shot" id="discover-shot">
         <div class="pan"><picture>
           <source media="(max-width: 900px)" srcset="images/discover-whole.webp 1280w, images/discover-large.webp 1920w" sizes="(max-width: 700px) and (orientation: portrait) 165vw, 100vw" width="1280" height="720">
-          <img src="images/discover.webp" width="1474" height="784" loading="lazy" alt="The Discover tab: Avengers: Doomsday, not in the library, the Trending today row, where each title says Ask for it, and the Streaming platforms">
+          <img src="images/discover.webp" width="1474" height="784" loading="lazy" alt="The Discover tab: Wings over Ashfall, a made-up movie that is not in the library, the Popular now row, where most titles say Ask for it, and the For you row">
         </picture></div>
         <template><div class="tv">
           <img class="at" style="--x:0;--y:0;--w:1920;--h:1080" src="images/discover-plate.webp" alt="">
@@ -359,11 +359,11 @@
       <div class="text points">
         <div><h3>More like this</h3><p>Open a title for similar ones and its trailer.</p></div>
         <div><h3>Ask for what's missing</h3><p>If a title isn't in your library, ask your server's owner for it.</p></div>
-        <p class="note">All of this needs <a href="https://seerr.dev">Seerr</a>, a separate server that you or your Plex server's owner runs. The rest of Vesty works without it.</p>
+        <p class="note">Discover needs <a href="https://seerr.dev">Seerr</a>, a separate server that you or your Plex server's owner runs, or Stremio. Streaming platforms, similar titles, trailers and asking for titles need Seerr. The rest of Vesty works without either.</p>
       </div>
       <div class="shot"><div class="pan"><picture>
           <source media="(max-width: 900px)" srcset="images/title-whole.webp 1280w, images/title-large.webp 1920w" sizes="(max-width: 700px) and (orientation: portrait) 165vw, 100vw" width="1280" height="720">
-          <img src="images/title.webp" width="1034" height="560" loading="lazy" alt="Avengers: Doomsday: the Ask for this movie and Trailer buttons, and a row of similar films">
+          <img src="images/title.webp" width="1034" height="560" loading="lazy" alt="Wings over Ashfall, a made-up movie: the Ask for this movie and Trailer buttons, and a row of similar films">
         </picture></div></div>
     </div>
   </div>
@@ -452,9 +452,10 @@
       <details><summary>Do I give Vesty my Plex password?</summary><p>No. You sign in with a code at plex.tv/link, and titles play in the Plex app.</p></details>
       <details><summary>Can I use a server a friend shares with me?</summary><p>Yes. Choose it in ⚙ → Media server → Server.</p></details>
       <details><summary>Can I ask for a movie or show I don't have?</summary><p>Yes, if your server's owner runs Seerr. Add its address in ⚙ → Discover.</p></details>
-      <details><summary>What does Vesty connect to?</summary><p>Only Plex, your own server and Open-Meteo, for the weather. If you use Seerr, also Seerr, and YouTube for trailers. More in the <a href="privacy.html">privacy policy</a>.</p></details>
+      <details><summary>What does Vesty connect to?</summary><p>Only Plex, your own server and Open-Meteo, for the weather. If you use Seerr, also Seerr, and YouTube for trailers. If you turn on anything from Stremio or sign in to it, also Stremio and the add-ons whose catalogs you show. More in the <a href="privacy.html">privacy policy</a>.</p></details>
       <details><summary>Can I go back to my old home screen?</summary><p>Yes. Uninstall Vesty and it comes straight back.</p></details>
       <details><summary>Why does Vesty use an accessibility service?</summary><p>So that Home on the remote opens Vesty. It doesn't read your screen and sends nothing. You can turn it off in Settings → Accessibility.</p></details>
+      <details><summary>Are the titles in the pictures of Discover real?</summary><p>No, they are made up. Their artwork comes from <a href="https://studio.blender.org/films/">Blender Studio's open films</a>, cropped and, in posters, with a new title, under Creative Commons Attribution (CC BY) licenses: Elephants Dream © 2006 Orange Open Movie Project, Bassam Kurdali, Andy Goralczyk and Blender Foundation (CC BY <a href="https://creativecommons.org/licenses/by/2.5/">2.5</a> and <a href="https://creativecommons.org/licenses/by/4.0/">4.0</a>); Big Buck Bunny © 2008, Sintel © 2010 and Tears of Steel © 2012 Blender Foundation (CC BY <a href="https://creativecommons.org/licenses/by/3.0/">3.0</a>); Caminandes © 2013–2016 Pablo Vazquez, Beorn Leonard, Francesco Siddi and Blender Foundation (CC BY 3.0 and 4.0); Spring © 2019, Coffee Run © 2020 and Sprite Fright © 2021 Blender Foundation (CC BY 4.0).</p></details>
     </div>
   </div>
 </section>
@@ -463,7 +464,7 @@
 <footer>
   <div class="wrap">
     <p>Plex and the Plex logo are trademarks of Plex and used under a license. Vesty is an independent app, not affiliated with or endorsed by Plex.</p>
-    <span>© 2026 pedrograu. Also not affiliated with Google or Seerr.</span>
+    <span>© 2026 pedrograu. Also not affiliated with Google, Seerr or Stremio.</span>
     <a href="privacy.html">Privacy</a>
     <a href="mailto:hello@vesty.tv">Contact</a>
   </div>
