@@ -7,6 +7,7 @@ https://vesty.tv/
 - `privacy.html`: the privacy policy (linked from Google Play)
 - `theme.js`: the light and dark button of both pages
 - `images/`: screenshots from a real TV
+- `favicon.svg`, `apple-touch-icon.png`: the icon
 - `robots.txt`, `sitemap.xml`: for search engines
 
 Contact: hello@vesty.tv
