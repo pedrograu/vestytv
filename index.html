@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vesty: ad-free Android TV launcher for your media library</title>
-<meta name="description" content="Vesty is an ad-free home screen for Android TV and Google TV. Your media library comes first, with Discover, your apps and the weather close by. Works with Plex. No tracking.">
+<title>Vesty: Android TV home screen for Plex, Jellyfin and Stremio</title>
+<meta name="description" content="Vesty is an ad-free home screen for Android TV and Google TV. See what you're watching in Plex, Jellyfin or Stremio, your apps and the weather. No tracking.">
 <link rel="canonical" href="https://vesty.tv/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vesty">
 <meta property="og:url" content="https://vesty.tv/">
-<meta property="og:title" content="Vesty: ad-free Android TV launcher for your media library">
-<meta property="og:description" content="Vesty is an ad-free home screen for Android TV and Google TV. Your media library comes first, with Discover, your apps and the weather close by. Works with Plex. No tracking.">
+<meta property="og:title" content="Vesty: Android TV home screen for Plex, Jellyfin and Stremio">
+<meta property="og:description" content="Vesty is an ad-free home screen for Android TV and Google TV. See what you're watching in Plex, Jellyfin or Stremio, your apps and the weather. No tracking.">
 <meta property="og:image" content="https://vesty.tv/images/share.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -21,27 +21,34 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1116">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff8a73'/%3E%3Cstop offset='1' stop-color='%23f25f5c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='11' fill='%230e1116'/%3E%3Cpath d='M12.5 12h7l4.5 15.5L28.5 12h7l-8 24h-7z' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Vesty",
-  "url": "https://vesty.tv/",
-  "description": "Vesty is an ad-free home screen for Android TV and Google TV. Your media library comes first, with Discover, your apps and the weather close by. Works with Plex. No tracking.",
-  "applicationCategory": "UtilitiesApplication",
-  "applicationSubCategory": "Home screen for TV",
-  "operatingSystem": "Android TV or Google TV, Android 8.0 or newer",
-  "softwareRequirements": "A Plex Media Server and the Plex app, or the Stremio app",
-  "featureList": [
-    "Continue Watching, Recently Added and Plex Watchlist on the home screen",
-    "Popular and new titles by streaming platform, similar titles, trailers and requests, with Seerr",
-    "Most used apps one press away",
-    "Seven-day weather forecast",
-    "Search by text or voice"
-  ],
-  "inLanguage": ["en", "es", "de", "pt-BR", "pt-PT", "zh-Hans"],
-  "image": "https://vesty.tv/images/share.jpg"
+  "@graph": [
+    { "@type": "WebSite", "name": "Vesty", "url": "https://vesty.tv/" },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Vesty",
+      "url": "https://vesty.tv/",
+      "description": "Vesty is an ad-free home screen for Android TV and Google TV. See what you're watching in Plex, Jellyfin or Stremio, your apps and the weather. No tracking.",
+      "applicationCategory": "UtilitiesApplication",
+      "applicationSubCategory": "Home screen for TV",
+      "operatingSystem": "Android TV or Google TV, Android 8.0 or newer",
+      "softwareRequirements": "A Plex or Jellyfin server and its app, the Stremio app, or both",
+      "featureList": [
+        "Continue Watching and Recently Added from Plex or Jellyfin, and the Plex Watchlist, on the home screen",
+        "What you are watching in Stremio, popular titles and add-on catalogs",
+        "Popular and new titles by streaming platform, similar titles, trailers and requests, with Seerr",
+        "Most used apps one press away",
+        "Seven-day weather forecast",
+        "Search by text or voice"
+      ],
+      "inLanguage": ["en", "es", "de", "pt-BR", "pt-PT", "zh-Hans"],
+      "image": "https://vesty.tv/images/share.jpg"
+    }
+  ]
 }
 </script>
 <script>
@@ -113,12 +120,12 @@
   .moon { display: none; }
 
   h1, h2 { font-weight: 800; letter-spacing: -.03em; line-height: 1.08; margin: 0 0 16px; text-wrap: balance; }
-  h1 { font-size: clamp(40px, 6.4vw, 76px); max-width: 15ch; margin-inline: auto; }
+  h1 { font-size: clamp(40px, 6.4vw, 76px); max-width: 17ch; margin-inline: auto; }
   h2 { font-size: clamp(30px, 3.6vw, 44px); }
   h3 { font-size: 20px; letter-spacing: -.01em; margin: 0 0 4px; }
 
   .hero { padding: 80px 0 0; text-align: center; overflow-x: clip; }
-  .hero p { font-size: clamp(18px, 2vw, 21px); max-width: 36ch; margin: 0 auto 28px; }
+  .hero p { font-size: clamp(18px, 2vw, 21px); max-width: 36ch; margin: 0 auto 28px; text-wrap: balance; }
   .hero .soon { font-size: 15px; margin: 14px auto 56px; }
   .btn {
     display: inline-block; padding: 14px 24px; border-radius: 999px; font-weight: 600; font-size: 17px;
@@ -180,6 +187,7 @@
   .discover .intro { max-width: 680px; margin-bottom: 40px; }
   .discover .more { margin-top: 40px; }
   .points { display: grid; gap: 24px; }
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px 40px; margin-top: 28px; }
   .note { font-size: 16px; padding-top: 20px; border-top: 1px solid var(--line); }
 
   .narrow { max-width: 760px; }
@@ -305,8 +313,8 @@
 <main>
 <header class="hero" id="top">
   <div class="wrap">
-    <h1>An ad-free home screen for your media library</h1>
-    <p>For Android TV and Google TV, with Plex or Stremio. Press Home and see what you're watching, what's new and your apps.</p>
+    <h1>An ad-free home screen for Plex, Jellyfin and Stremio</h1>
+    <p>For Android TV and Google TV. Press Home and see what you're watching, what's new and your apps.</p>
     <a class="btn" href="#install">How to install</a>
     <p class="soon">Coming soon to Google Play</p>
       <div class="stage">
@@ -329,12 +337,23 @@
   <div class="wrap feature">
     <div class="text">
       <h2>Your library comes first</h2>
-      <p>Continue Watching, Recently Added and your Plex Watchlist, with a tab for each library. Your rows still show when your server is off.</p>
+      <p>Continue Watching and Recently Added from your Plex or Jellyfin server, your Plex Watchlist, and a tab for each library. Your rows still show when your server is off.</p>
     </div>
       <div class="shot"><div class="pan"><picture>
           <source media="(max-width: 900px)" srcset="images/library-whole.webp 1280w, images/library-large.webp 1920w" sizes="(max-width: 700px) and (orientation: portrait) 165vw, 100vw" width="1280" height="720">
           <img src="images/library.webp" width="1098" height="750" loading="lazy" alt="The Movies tab: 42 minutes left of Spider-Man: Across the Spider-Verse, and the Continue Watching and Recently Added rows">
         </picture></div></div>
+  </div>
+</section>
+
+<section id="works-with">
+  <div class="wrap">
+    <h2>Works with Plex, Jellyfin and Stremio</h2>
+    <div class="trio">
+      <div><h3>Plex or Jellyfin</h3><p>Your own server, or one shared with you. Use one at a time, and change it in Settings. Titles play in its app.</p></div>
+      <div><h3>Stremio</h3><p>What you're watching there, popular titles and, if you sign in, your add-ons' catalogs. Titles open in the Stremio app.</p></div>
+      <div><h3>Together, or Stremio alone</h3><p>Add Stremio to Plex or Jellyfin and they share one Continue Watching. Or use Stremio on its own, without a server.</p></div>
+    </div>
   </div>
 </section>
 
@@ -359,7 +378,7 @@
       <div class="text points">
         <div><h3>More like this</h3><p>Open a title for similar ones and its trailer.</p></div>
         <div><h3>Ask for what's missing</h3><p>If a title isn't in your library, ask your server's owner for it.</p></div>
-        <p class="note">Discover needs <a href="https://seerr.dev">Seerr</a>, a separate server that you or your Plex server's owner runs, or Stremio. Streaming platforms, similar titles, trailers and asking for titles need Seerr. The rest of Vesty works without either.</p>
+        <p class="note">Discover needs <a href="https://seerr.dev">Seerr</a>, a separate server that you or the owner of your Plex or Jellyfin server runs, or Stremio. Streaming platforms, similar titles, trailers and asking for titles need Seerr, which works with Plex or Jellyfin. The rest of Vesty works without either.</p>
       </div>
       <div class="shot"><div class="pan"><picture>
           <source media="(max-width: 900px)" srcset="images/title-whole.webp 1280w, images/title-large.webp 1920w" sizes="(max-width: 700px) and (orientation: portrait) 165vw, 100vw" width="1280" height="720">
@@ -434,10 +453,10 @@
 <section id="install">
   <div class="wrap narrow">
     <h2>Set it up from your TV</h2>
-    <p>You need an Android TV or Google TV, and a Plex Media Server (yours or one shared with you) or the Stremio app. For Plex you also need the Plex app, where its titles play.</p>
+    <p>You need an Android TV or Google TV, and one of these: a Plex server or a Jellyfin server (yours or one shared with you), or the Stremio app. With Plex or Jellyfin you also need its app on the TV, where your titles play.</p>
     <ol class="steps">
       <li><span><strong>Install Vesty from Google Play.</strong> Coming soon.</span></li>
-      <li><span><strong>Open it, choose Plex and scan the QR code</strong>, or enter the code at plex.tv/link. For Stremio, just choose it. Neither yet? Try the demo.</span></li>
+      <li><span><strong>Open it, choose Plex or Jellyfin and scan the QR code</strong>, or enter the code at plex.tv/link or in Jellyfin's Quick Connect. For Jellyfin, first choose your server or type its address. For Stremio, just choose it. None of them yet? Try the demo.</span></li>
       <li><span><strong>Choose Set it up, then Agree</strong>, and turn on Vesty Home button in Accessibility. Now Home on the remote opens Vesty.</span></li>
     </ol>
     <p>Languages: English, Spanish, German, Portuguese (Brazil and Portugal) and Simplified Chinese.</p>
@@ -449,10 +468,11 @@
     <h2>Questions</h2>
     <div>
       <details><summary>Will it work on my TV?</summary><p>Any Android TV or Google TV, TV or streaming box, with Android 8.0 or newer.</p></details>
-      <details><summary>Do I give Vesty my Plex password?</summary><p>No. You sign in with a code at plex.tv/link, and titles play in the Plex app.</p></details>
-      <details><summary>Can I use a server a friend shares with me?</summary><p>Yes. Choose it in ⚙ → Media server → Server.</p></details>
+      <details><summary>Can I use Plex, Jellyfin and Stremio together?</summary><p>Plex or Jellyfin, one at a time, with or without Stremio. Stremio also works on its own.</p></details>
+      <details><summary>Do I give Vesty my password?</summary><p>No. You sign in with a code: at plex.tv/link, in Jellyfin with Quick Connect, which has to be on in your server, or at link.stremio.com. For Stremio, signing in is optional.</p></details>
+      <details><summary>Can I use a server a friend shares with me?</summary><p>Yes. With Plex, choose it in ⚙ → Media server → Server. With Jellyfin, connect to its address and sign in with your user there.</p></details>
       <details><summary>Can I ask for a movie or show I don't have?</summary><p>Yes, if your server's owner runs Seerr. Add its address in ⚙ → Discover.</p></details>
-      <details><summary>What does Vesty connect to?</summary><p>Only Plex, your own server and Open-Meteo, for the weather. If you use Seerr, also Seerr, and YouTube for trailers. If you turn on anything from Stremio or sign in to it, also Stremio and the add-ons whose catalogs you show. More in the <a href="privacy.html">privacy policy</a>.</p></details>
+      <details><summary>What does Vesty connect to?</summary><p>Only your own server, Plex if you use it, and Open-Meteo, for the weather. If you use Seerr, also Seerr, and YouTube for trailers. If you turn on anything from Stremio or sign in to it, also Stremio and the add-ons whose catalogs you show. More in the <a href="privacy.html">privacy policy</a>.</p></details>
       <details><summary>Can I go back to my old home screen?</summary><p>Yes. Uninstall Vesty and it comes straight back.</p></details>
       <details><summary>Why does Vesty use an accessibility service?</summary><p>So that Home on the remote opens Vesty. It doesn't read your screen and sends nothing. You can turn it off in Settings → Accessibility.</p></details>
       <details><summary>Are the titles in the pictures of Discover real?</summary><p>No, they are made up. Their artwork comes from <a href="https://studio.blender.org/films/">Blender Studio's open films</a>, cropped and, in posters, with a new title, under Creative Commons Attribution (CC BY) licenses: Elephants Dream © 2006 Orange Open Movie Project, Bassam Kurdali, Andy Goralczyk and Blender Foundation (CC BY <a href="https://creativecommons.org/licenses/by/2.5/">2.5</a> and <a href="https://creativecommons.org/licenses/by/4.0/">4.0</a>); Big Buck Bunny © 2008, Sintel © 2010 and Tears of Steel © 2012 Blender Foundation (CC BY <a href="https://creativecommons.org/licenses/by/3.0/">3.0</a>); Caminandes © 2013–2016 Pablo Vazquez, Beorn Leonard, Francesco Siddi and Blender Foundation (CC BY 3.0 and 4.0); Spring © 2019, Coffee Run © 2020 and Sprite Fright © 2021 Blender Foundation (CC BY 4.0).</p></details>
@@ -463,8 +483,8 @@
 
 <footer>
   <div class="wrap">
-    <p>Plex and the Plex logo are trademarks of Plex and used under a license. Vesty is an independent app, not affiliated with or endorsed by Plex.</p>
-    <span>© 2026 pedrograu. Also not affiliated with Google, Seerr or Stremio.</span>
+    <p>Plex and the Plex logo are trademarks of Plex and used under a license. Vesty is an independent app, not affiliated with or endorsed by Plex, Jellyfin or Stremio.</p>
+    <span>© 2026 pedrograu. Also not affiliated with Google or Seerr.</span>
     <a href="privacy.html">Privacy</a>
     <a href="mailto:hello@vesty.tv">Contact</a>
   </div>
