@@ -59,7 +59,7 @@
 <main>
   <div class="top"><a class="back" href="./">← Vesty</a><button class="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/><path class="sun" d="M12 7.8a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button></div>
   <h1>Privacy policy</h1>
-  <p class="updated">Last updated: 25 December 2026</p>
+  <p class="updated">Last updated: 26 December 2026</p>
 
   <p>Vesty is a home screen for Android TV and Google TV. It has no ads, no
   analytics, no crash reporting and no account of its own. Its developer receives no data from
@@ -69,7 +69,11 @@
   <ul>
     <li><strong>Your Plex sign-in token</strong>, encrypted with a key in the Android Keystore.
       Vesty never asks for your Plex password: you sign in with a code at plex.tv/link.</li>
-    <li><strong>Which Plex server you use</strong>, and which of its libraries you hide.</li>
+    <li><strong>If you use Jellyfin instead of Plex</strong>: your server's address and name, your user's
+      identifier there, and your sign-in token, encrypted like the Plex token. Vesty never asks for your
+      Jellyfin password: you sign in with a Quick Connect code. What this page says Vesty keeps from your Plex
+      server, it keeps from your Jellyfin server too.</li>
+    <li><strong>Which server you use</strong>, and which of its libraries you hide.</li>
     <li><strong>A copy of what Vesty shows</strong>: the titles in your rows and libraries, and
       their artwork, so the home screen works while your server is slow or offline.</li>
     <li><strong>How often you open each app</strong>, to put your most used apps first.</li>
@@ -90,39 +94,53 @@
       genres of up to 3,000 titles that have been in Stremio's lists for Discover, watched or not; and, to
       recognize a title you also have in Plex, a list of the titles in your Plex libraries and of what was
       watched there lately.</li>
-    <li><strong>Random identifiers</strong> for this install, which Plex asks every app for: one for
-      Vesty and one for the Seerr sign-in.</li>
+    <li><strong>Random identifiers</strong> for this install, which Plex and Jellyfin ask every app for:
+      one for each, and one for the Seerr sign-in.</li>
   </ul>
-  <p>None of this is backed up off the TV. Signing out of Plex deletes the token, the copy of your
-  library, the list of what you've watched there, the artwork and any Seerr or Stremio sign-in, with
-  what was saved from that Stremio account. That list also goes once neither Seerr nor Stremio is
-  connected. Signing out of Stremio in Vesty deletes its key, everything saved from your account and the
-  artwork. What Vesty noted from the TV's list is deleted when nobody shows Stremio's Continue Watching
-  any more. Turning off a row of popular titles on Home deletes its list. Stremio's lists for Discover,
-  and the numbers and genres kept from them, are deleted when you stop using Stremio in Vesty: once its
-  app is no longer on the TV, or Open in Stremio is off and you aren't signed in to it. Uninstalling Vesty
-  deletes everything.</p>
+  <p>None of this is backed up off the TV. Signing out of Plex or Jellyfin deletes the token, the
+  copy of your library, the list of what you've watched there, the artwork and any Seerr sign-in.
+  That list also goes once neither Seerr nor Stremio is connected. Your Jellyfin server's address
+  stays, so you needn't type it again.</p>
+  <p>If you chose to use Stremio in Vesty and its app is on the TV, signing out of Plex or Jellyfin
+  keeps your Stremio sign-in and what was saved from that account; otherwise it deletes them too.
+  When they are kept, also because your server ended the session, they are deleted the next time
+  someone signs in to Plex or Jellyfin, unless it is with the same account: to know that, Vesty
+  keeps its identifier.</p>
+  <p>Signing out of Stremio in Vesty deletes its key, everything saved from your account and the
+  artwork. What Vesty noted from the TV's list is deleted when nobody shows Stremio's Continue
+  Watching any more. Turning off a row of popular titles on Home, or connecting Plex or Jellyfin,
+  deletes its list. Stremio's lists for Discover, and the numbers and genres kept from them, are
+  deleted when you stop using Stremio in Vesty: once its app is no longer on the TV, or nothing from
+  Stremio is on in Vesty and you aren't signed in to it. Uninstalling Vesty deletes everything.</p>
 
   <h2>What Vesty sends, and to whom</h2>
-  <p>Always over HTTPS, with one exception: a Seerr server whose address you typed and that only
-  offers HTTP. Vesty warns you before it connects to one.</p>
+  <p>Always over HTTPS, with one exception: a Seerr or Jellyfin server whose address you typed or
+  chose and that only offers HTTP. Vesty warns you before you sign in to one.</p>
   <table role="table">
     <tr role="row"><th role="columnheader">Service</th><th role="columnheader">What it gets</th><th role="columnheader">Why</th></tr>
     <tr role="row"><td role="rowheader">plex.tv</td><td role="cell">The sign-in code, the install's random identifiers, the app's name and version, and your TV's model name; then your token; and, if you switch to someone else in your Plex Home, their PIN if they have one, which Vesty doesn't keep</td><td role="cell">To sign you in, find your Plex servers, switch person and show your Plex Watchlist</td></tr>
     <tr role="row"><td role="rowheader">Your own Plex server</td><td role="cell">Your token (in a request header, never in a link) and requests for your library and for what you've watched there; a title marked watched or unwatched when you choose that</td><td role="cell">To show your library, choose what Discover shows and play titles in the Plex app</td></tr>
+    <tr role="row"><td role="rowheader">Your own Jellyfin server, if you use one instead of Plex</td><td role="cell">The sign-in code; your token (in a request header, never in a link); a random identifier, your TV's name and Vesty's version; requests for your library and for what you've watched there; a title marked watched or unwatched when you choose that; and the title you choose to play, with where you left it</td><td role="cell">To sign you in, show your library, choose what Discover shows and start titles in the Jellyfin app on this TV. To start only that one, Vesty reads which Jellyfin apps are connected to the server with your user, and doesn't keep it</td></tr>
+    <tr role="row"><td role="rowheader">Your home network, only on the page to connect Jellyfin</td><td role="cell">A question asking whether there is a Jellyfin server, with nothing about you</td><td role="cell">To offer the servers that answer, so you needn't type the address</td></tr>
     <tr role="row"><td role="rowheader">ipapi.co, only in version 0.3.31 and earlier</td><td role="cell">Your TV's IP address, from which it guesses your city. Not used if you set a place yourself</td><td role="cell">To pick a place for the weather</td></tr>
     <tr role="row"><td role="rowheader">Open-Meteo</td><td role="cell">The coordinates of the weather place, the place names you search for and, until you choose a place, the city your TV's time zone is named after</td><td role="cell">To show the forecast</td></tr>
-    <tr role="row"><td role="rowheader">The Seerr server you connect, if any</td><td role="cell">A Plex sign-in made only for it, which you approve at plex.tv/link and Vesty sends once and doesn't keep; your TV's language; the country whose streaming platforms you see; what you search for; the titles you open, also from Stremio's lists of popular titles; the shows you watched in the last six months; the movies, shows and seasons you ask for; and the pictures shown</td><td role="cell">To show Discover, "More like this", what's coming up and titles you can ask for, with their pictures, which Seerr also provides, and to pass your requests to the server's owner</td></tr>
+    <tr role="row"><td role="rowheader">The Seerr server you connect, if any</td><td role="cell">A Plex sign-in made only for it, which you approve at plex.tv/link and Vesty sends once and doesn't keep (with Jellyfin, you approve Seerr's own code in Jellyfin instead); your TV's language; the country whose streaming platforms you see; what you search for; the titles you open, also from Stremio's lists of popular titles; the shows you watched in the last six months; the movies, shows and seasons you ask for; and the pictures shown</td><td role="cell">To show Discover, "More like this", what's coming up and titles you can ask for, with their pictures, which Seerr also provides, and to pass your requests to the server's owner</td></tr>
     <tr role="row"><td role="rowheader">Stremio, only if you turn on anything from it in Vesty or sign in to it</td><td role="cell">Your TV's IP address; which of its lists Vesty shows, such as popular or new titles; and which titles it needs pictures for, including those you're watching in Stremio. If you sign in, also the sign-in code and then your sign-in key, to read your list of add-ons and your Stremio library</td><td role="cell">To show its titles in Discover and on Home, your Continue Watching and your catalogs, with their pictures. Vesty only reads your Stremio account and changes nothing in it</td></tr>
     <tr role="row"><td role="rowheader">The add-ons in your Stremio account whose catalogs you turn on, and the servers their pictures are on</td><td role="cell">Your TV's IP address, and requests for those catalogs and pictures. Each add-on is asked at the address saved in your Stremio account, which can include your settings or a key for it</td><td role="cell">To show those catalogs on Home</td></tr>
     <tr role="row"><td role="rowheader">YouTube, only when you choose Trailer (from the version after 0.3.31)</td><td role="cell">Your TV's IP address and which trailer it plays, through YouTube's embedded player, which may also store its own cookies on the TV</td><td role="cell">To play the trailer</td></tr>
   </table>
-  <p><strong>About Seerr.</strong> It is run by you or by your Plex server's owner, not by Vesty's
+  <p><strong>About Seerr.</strong> It is run by you or by your media server's owner, not by Vesty's
   developer. It keeps the Plex sign-in you give it, and its owner can see your Plex account name and
   what you ask for. Over HTTP, someone on the same network, or between you and that server, could see
   what you send, including that sign-in, which opens your Plex account. Disconnecting Seerr in Vesty
   deletes its sign-in session from your TV; to take back the Plex sign-in too, remove "Vesty Seerr" at
-  plex.tv → Account → Authorized Devices.</p>
+  plex.tv → Account → Authorized Devices. With Jellyfin, Seerr gets a Jellyfin sign-in of its own, which
+  you can remove in Jellyfin → Dashboard → Devices.</p>
+  <p><strong>About Jellyfin.</strong> Your server is run by you or by whoever shares it with you, not by
+  Vesty's developer. Vesty is an independent app, not affiliated with or endorsed by the Jellyfin project.
+  Over HTTP, someone on the same network, or between you and that server, could see what you watch and copy
+  Vesty's sign-in, which opens your Jellyfin account. Signing out in Vesty deletes the token from your TV; to
+  cancel it on the server too, remove Vesty in Jellyfin → Dashboard → Devices.</p>
   <p><strong>About Discover.</strong> Vesty chooses what each row shows on your TV, also For you, and
   doesn't send what you've watched to do it. The lists of popular, new and highly rated titles it asks
   Seerr and Stremio for don't depend on what you watch. The pictures do, as Vesty loads those of the
@@ -131,7 +149,7 @@
   Stremio. Vesty's developer doesn't run the add-ons, and Vesty asks them only for lists of titles and
   pictures. Without a Stremio sign-in, or while your account can't be read, Continue Watching comes from
   the list Stremio publishes on the TV, which Vesty reads only if you allow it to read the TV's
-  listings. Vesty doesn't tell Plex or Seerr what you watch in Stremio. It asks Seerr about a title from
+  listings. Vesty doesn't tell Plex, Jellyfin or Seerr what you watch in Stremio. It asks Seerr about a title from
   one of your add-ons only when you press Ask for it. When you choose to open a title or a search in
   Stremio, Vesty passes that title or those words to the Stremio app on the same TV. Signing out in
   Vesty deletes the sign-in key from your TV, but doesn't tell Stremio to cancel it. What Stremio
