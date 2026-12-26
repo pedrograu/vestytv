@@ -97,15 +97,21 @@
     <li><strong>Random identifiers</strong> for this install, which Plex and Jellyfin ask every app for:
       one for each, and one for the Seerr sign-in.</li>
   </ul>
-  <p>None of this is backed up off the TV. Signing out of Plex or Jellyfin deletes the token, the copy of your
-  library, the list of what you've watched there, the artwork and any Seerr or Stremio sign-in, with
-  what was saved from that Stremio account. That list also goes once neither Seerr nor Stremio is
-  connected. Signing out of Stremio in Vesty deletes its key, everything saved from your account and the
-  artwork. What Vesty noted from the TV's list is deleted when nobody shows Stremio's Continue Watching
-  any more. Turning off a row of popular titles on Home deletes its list. Stremio's lists for Discover,
-  and the numbers and genres kept from them, are deleted when you stop using Stremio in Vesty: once its
-  app is no longer on the TV, or Open in Stremio is off and you aren't signed in to it. Uninstalling Vesty
-  deletes everything.</p>
+  <p>None of this is backed up off the TV. Signing out of Plex or Jellyfin deletes the token, the
+  copy of your library, the list of what you've watched there, the artwork and any Seerr sign-in.
+  That list also goes once neither Seerr nor Stremio is connected. Your Jellyfin server's address
+  stays, so you needn't type it again.</p>
+  <p>If you chose to use Stremio in Vesty and its app is on the TV, signing out of Plex or Jellyfin
+  keeps your Stremio sign-in and what was saved from that account; otherwise it deletes them too.
+  When they are kept, also because your server ended the session, they are deleted the next time
+  someone signs in to Plex or Jellyfin, unless it is with the same account: to know that, Vesty
+  keeps its identifier.</p>
+  <p>Signing out of Stremio in Vesty deletes its key, everything saved from your account and the
+  artwork. What Vesty noted from the TV's list is deleted when nobody shows Stremio's Continue
+  Watching any more. Turning off a row of popular titles on Home, or connecting Plex or Jellyfin,
+  deletes its list. Stremio's lists for Discover, and the numbers and genres kept from them, are
+  deleted when you stop using Stremio in Vesty: once its app is no longer on the TV, or nothing from
+  Stremio is on in Vesty and you aren't signed in to it. Uninstalling Vesty deletes everything.</p>
 
   <h2>What Vesty sends, and to whom</h2>
   <p>Always over HTTPS, with one exception: a Seerr or Jellyfin server whose address you typed or
