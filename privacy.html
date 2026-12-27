@@ -141,8 +141,10 @@
   <p><strong>About Jellyfin.</strong> Your server is run by you or by whoever shares it with you, not by
   Vesty's developer. Vesty is an independent app, not affiliated with or endorsed by the Jellyfin project.
   Over HTTP, someone on the same network, or between you and that server, could see what you watch and copy
-  Vesty's sign-in, which opens your Jellyfin account. Signing out in Vesty deletes the token from your TV; to
-  cancel it on the server too, remove Vesty in Jellyfin → Dashboard → Devices.</p>
+  Vesty's sign-in, which opens your Jellyfin account. Signing out in Vesty deletes the token from your TV
+  and, from version 0.3.45, also asks the server once to cancel it. If that fails, for example because the
+  server can't be reached, or if you have an earlier version or uninstall Vesty without signing out, cancel it
+  by removing Vesty in Jellyfin → Dashboard → Devices.</p>
   <p><strong>About Discover.</strong> Vesty chooses what each row shows on your TV, also For you, and
   doesn't send what you've watched to do it. The lists of popular, new and highly rated titles it asks
   Seerr and Stremio for don't depend on what you watch. The pictures do, as Vesty loads those of the
