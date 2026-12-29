@@ -33,7 +33,7 @@
 .theme { display: none; }
 .themes .theme { display: grid; }
 .icon-button { place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--soft); cursor: pointer; transition: color var(--ease), background var(--ease); }
-.icon-button:hover { color: var(--text); background: var(--ghost-2); }
+@media (hover: hover) { .icon-button:hover { color: var(--text); background: var(--ghost-2); } }
 .icon-button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .moon { display: none; }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 6px; }

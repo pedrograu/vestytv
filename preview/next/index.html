@@ -86,7 +86,7 @@
   a { color: inherit; }
   p { margin: 0; color: var(--muted); font-weight: 450; text-wrap: pretty; }
   p a { color: var(--link); text-underline-offset: 3px; text-decoration-color: var(--line-2); transition: text-decoration-color var(--ease); }
-  p a:hover { text-decoration-color: currentColor; }
+  @media (hover: hover) { p a:hover { text-decoration-color: currentColor; } }
   p strong { color: var(--text); }
   .wrap { width: min(var(--max), 100% - 64px); margin-inline: auto; }
 
@@ -96,7 +96,8 @@
   /* The links are a row on wide screens and the menu button's popover on narrow ones. */
   .links { position: static; inset: auto; width: auto; margin: 0 12px 0 0; padding: 0; border: 0; background: none; display: flex; overflow: visible; }
   .links a { position: relative; padding: 10px 14px; border-radius: 10px; color: var(--muted); font-size: 15px; font-weight: 500; text-decoration: none; transition: color var(--ease), background var(--ease); }
-  .links a:hover, .links a[aria-current] { color: var(--text); }
+  .links a[aria-current] { color: var(--text); }
+  @media (hover: hover) { .links a:hover { color: var(--text); } }
   .links a::after { content: ""; position: absolute; inset: auto 14px 4px; height: 2px; border-radius: 2px; background: var(--gradient); transform: scaleX(0); transform-origin: left; transition: transform var(--ease); }
   .links a[aria-current]::after { transform: none; }
   .menu { display: none; }
@@ -109,10 +110,13 @@
   .btn:focus-visible { border-radius: 999px; }
   .btn:active { transform: translateY(1px); }
   .primary { background: var(--gradient-button) border-box; color: var(--on-gradient); }
-  .primary:hover { box-shadow: -10px 6px 34px -8px rgba(139, 61, 255, .65), 10px 6px 34px -8px rgba(255, 90, 80, .6); }
+  @media (hover: hover) { .primary:hover { box-shadow: -10px 6px 34px -8px rgba(139, 61, 255, .65), 10px 6px 34px -8px rgba(255, 90, 80, .6); } }
   .ghost { background: var(--ghost); border-color: var(--line-2); color: var(--text); }
-  .ghost:hover { background: var(--ghost-2); border-color: var(--muted); }
-  nav .btn { min-height: 44px; padding: 8px 18px; margin-left: 4px; font-size: 15px; }
+  @media (hover: hover) { .ghost:hover { background: var(--ghost-2); border-color: var(--muted); } }
+  nav .btn { min-height: 44px; padding: 8px 18px; margin-right: 4px; font-size: 15px; }
+  /* One "How to install" at a time: the header's keeps its place, unseen, while the hero's is on screen. */
+  .themes nav .btn { transition: opacity var(--ease), visibility var(--ease), box-shadow var(--ease); }
+  .themes nav .btn:not(.shown) { opacity: 0; visibility: hidden; }
 
   h1, h2 { font-weight: 800; letter-spacing: -.035em; line-height: 1.08; margin: 0 0 16px; text-wrap: balance; }
   h1 { font-size: clamp(38px, 4.9vw, 64px); margin: 0; }
@@ -161,7 +165,7 @@
   .shot img.at { width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); }
 
   .pause { position: absolute; right: 0; top: calc(100% + 16px); padding: 8px 16px; min-height: 40px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--bg); color: var(--soft); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: color var(--ease), border-color var(--ease); }
-  .pause:hover { color: var(--text); border-color: var(--muted); }
+  @media (hover: hover) { .pause:hover { color: var(--text); border-color: var(--muted); } }
   .arts, .bands, .arts picture, .bands picture, .curve { position: absolute; inset: 0; }
   .arts { isolation: isolate; }
   .bands { --band: linear-gradient(transparent calc((648 - var(--cy)) * var(--u)), #000 calc((660 - var(--cy)) * var(--u)) calc((870 - var(--cy)) * var(--u)), transparent calc((882 - var(--cy)) * var(--u))); -webkit-mask: var(--band); mask: var(--band); }
@@ -219,7 +223,7 @@
   summary { list-style: none; cursor: pointer; padding: 20px 0; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 20px; transition: color var(--ease); }
   summary::-webkit-details-marker { display: none; }
   summary::after { content: ""; flex: none; width: 14px; height: 14px; margin-right: 4px; background: linear-gradient(currentColor, currentColor) center / 100% 1.75px no-repeat, linear-gradient(currentColor, currentColor) center / 1.75px 100% no-repeat; color: var(--muted); transition: transform var(--ease), color var(--ease); }
-  summary:hover::after { color: var(--text); }
+  @media (hover: hover) { summary:hover::after { color: var(--text); } }
   /* The plus turned into a cross. */
   details[open] summary::after { transform: rotate(45deg); color: var(--pink); }
   details p { padding: 0 34px 24px 0; font-size: 16px; }
@@ -230,7 +234,7 @@
   footer .legal { grid-column: 1 / -1; display: grid; gap: 6px; padding-top: 24px; border-top: 1px solid var(--line); }
   footer ul { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 0; padding: 0; list-style: none; }
   footer li a { display: block; padding: 8px 0; color: var(--soft); text-decoration: none; transition: color var(--ease); }
-  footer li a:hover { color: var(--text); }
+  @media (hover: hover) { footer li a:hover { color: var(--text); } }
 
   @media (max-width: 900px) {
     .feature, .feature.flip, .split { grid-template-columns: 1fr; gap: 32px; }
@@ -312,14 +316,14 @@
       <a href="#privacy">Privacy</a>
       <a href="#faq">FAQ</a>
     </div>
-    <button class="theme icon-button" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/><path class="sun" d="M12 7.8a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
     <a class="btn primary" href="#install">How to install</a>
+    <button class="theme icon-button" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/><path class="sun" d="M12 7.8a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
     <button class="menu icon-button" type="button" popovertarget="links" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
   </div>
 </nav>
 
 <main>
-<header class="hero" id="top">
+<header class="hero">
   <div class="wrap">
     <div class="pitch">
       <h1>An ad-free home screen for Plex, Jellyfin and Stremio</h1>
@@ -515,7 +519,7 @@
   </div>
 </footer>
 <script>
-// The menu closes on a choice, and the link of the section on screen is marked.
+// The menu closes on a choice, the link of the section on screen is marked, and the header's button shows once the hero's is gone.
 (() => {
   const menu = document.getElementById("links"), links = [...menu.querySelectorAll("a")];
   menu.addEventListener("click", (e) => { if (e.target.closest("a") && menu.matches(":popover-open")) menu.hidePopover(); });
@@ -526,6 +530,12 @@
     }
   }, { rootMargin: "-30% 0px -69%" });
   for (const a of links) io.observe(document.querySelector(a.hash));
+
+  // Behind the header counts as gone.
+  const nav = document.querySelector("nav");
+  new IntersectionObserver((all) => {
+    nav.querySelector(".btn").classList.toggle("shown", !all[all.length - 1].isIntersecting);
+  }, { rootMargin: `-${nav.offsetHeight}px 0px 0px` }).observe(document.querySelector(".ctas .primary"));
 })();
 </script>
 <script>
