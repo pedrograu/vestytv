@@ -115,8 +115,18 @@
   @media (hover: hover) { .ghost:hover { background: var(--ghost-2); border-color: var(--muted); } }
   nav .btn { min-height: 44px; padding: 8px 18px; margin-right: 4px; font-size: 15px; }
   /* One "How to install" at a time: the header's keeps its place, unseen, while the hero's is on screen. */
-  .themes nav .btn { transition: opacity var(--ease), visibility var(--ease), box-shadow var(--ease); }
-  .themes nav .btn:not(.shown) { opacity: 0; visibility: hidden; }
+  /* It comes up from below as if the hero's moved into the header, and goes back faster. As transitions, a change of
+     direction halfway starts from where it is; translate and scale leave transform to the press. */
+  .themes nav .btn {
+    transform-origin: 50% 100%;
+    transition: translate .4s var(--rise), scale .4s var(--rise), opacity .22s ease-out, visibility 0s, transform var(--ease), box-shadow var(--ease);
+    --rise: cubic-bezier(.25, .6, .35, 1);
+  }
+  .themes nav .btn:not(.shown) {
+    translate: 0 14px; scale: .94; opacity: 0; visibility: hidden;
+    transition: translate .22s var(--fall), scale .22s var(--fall), opacity .22s var(--fall), visibility 0s .22s;
+    --fall: cubic-bezier(.4, 0, .8, .5);
+  }
 
   h1, h2 { font-weight: 800; letter-spacing: -.035em; line-height: 1.08; margin: 0 0 16px; text-wrap: balance; }
   h1 { font-size: clamp(38px, 4.9vw, 64px); margin: 0; }
@@ -531,11 +541,12 @@
   }, { rootMargin: "-30% 0px -69%" });
   for (const a of links) io.observe(document.querySelector(a.hash));
 
-  // Behind the header counts as gone.
-  const nav = document.querySelector("nav");
+  // It shows once the hero's is all behind the header and goes when half of it is back, so stopping at the edge doesn't make it flicker.
+  const nav = document.querySelector("nav"), install = nav.querySelector(".btn");
   new IntersectionObserver((all) => {
-    nav.querySelector(".btn").classList.toggle("shown", !all[all.length - 1].isIntersecting);
-  }, { rootMargin: `-${nav.offsetHeight}px 0px 0px` }).observe(document.querySelector(".ctas .primary"));
+    const { isIntersecting, intersectionRatio } = all[all.length - 1];
+    if (!isIntersecting) install.classList.add("shown"); else if (intersectionRatio >= .5) install.classList.remove("shown");
+  }, { rootMargin: `-${nav.offsetHeight}px 0px 0px`, threshold: [0, .5] }).observe(document.querySelector(".ctas .primary"));
 })();
 </script>
 <script>
