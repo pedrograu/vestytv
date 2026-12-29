@@ -1,0 +1,40 @@
+/* The brand, shared by both pages: its colours, type, logo and theme button.
+   Dark is the base; brand-light.css changes it for light. */
+@font-face {
+  font-family: "Plus Jakarta Sans"; font-weight: 200 800; font-display: swap;
+  src: url(fonts/plus-jakarta-sans.woff2) format("woff2");
+}
+:root {
+  color-scheme: dark;
+
+  --violet: #7B2CBF; --violet-2: #8B3DFF;
+  --pink: #FF2A85; --pink-2: #FF3E7F;
+  --orange: #FF7A18; --orange-2: #FF9E2C;
+  --gradient: linear-gradient(110deg, var(--violet-2), var(--pink) 50%, var(--orange-2));
+  /* Without the violet, as in the logo's ".tv": dark text on it is easy to read from end to end. */
+  --gradient-button: linear-gradient(100deg, var(--pink-2), var(--orange) 70%, var(--orange-2));
+  --on-gradient: #17060D;
+
+  --bg: #0D0F17; --bg-2: #11131F; --card: #161926;
+  --nav: rgba(13, 15, 23, .8);
+  --line: rgba(255, 255, 255, .08); --line-2: rgba(255, 255, 255, .2);
+  --text: #fff; --soft: #D4D4DC; --muted: #A1A1AA; --link: #fff;
+  --ghost: rgba(255, 255, 255, .04); --ghost-2: rgba(255, 255, 255, .09);
+  --shadow: 0 30px 60px -30px rgba(0, 0, 0, .8);
+  --card-shadow: none; --panel: linear-gradient(var(--card), var(--card));
+  --backlight: .5;
+  --logo: url(brand/logo-for-dark.svg);
+
+  --sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ease: .25s cubic-bezier(.2, .7, .2, 1);
+}
+.logo { display: block; aspect-ratio: 1440 / 445; background: var(--logo) center / contain no-repeat; }
+/* Shown by theme.js: without it the page follows the device. */
+.theme { display: none; }
+.themes .theme { display: grid; }
+.icon-button { place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--soft); cursor: pointer; transition: color var(--ease), background var(--ease); }
+.icon-button:hover { color: var(--text); background: var(--ghost-2); }
+.icon-button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.moon { display: none; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; } }
