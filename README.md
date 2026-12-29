@@ -1,5 +1,10 @@
 # Vesty
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/logo-for-dark.svg">
+  <img src="brand/logo-for-light.svg" width="280" alt="vesty.tv">
+</picture>
+
 The website of Vesty, an ad-free home screen for Android TV and Google TV:
 https://vesty.tv/
 
