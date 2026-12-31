@@ -84,7 +84,7 @@
       which titles you've watched, and when, and the titles in the catalogs you turn on. All of it is
       encrypted like the Plex token. Vesty never asks for your Stremio password: you sign in with a code at
       link.stremio.com.</li>
-    <li><strong>If you sign in to Trakt</strong> (optional): its sign-in tokens, and the titles in your
+    <li><strong>If you sign in to Trakt</strong> (optional; not in versions 0.3.50 and earlier): its sign-in tokens, and the titles in your
       watchlist and your next episodes there. All of it is encrypted like the Plex token. Vesty never asks for
       your Trakt password: you sign in with a code on Trakt's website. Also the artwork of those titles and, to
       recognize the ones you have, a list of the titles in your Plex libraries. If you also turn on marking as watched
@@ -135,7 +135,7 @@
     <tr role="row"><td role="rowheader">The Seerr server you connect, if any</td><td role="cell">A Plex sign-in made only for it, which you approve at plex.tv/link and Vesty sends once and doesn't keep (with Jellyfin, you approve Seerr's own code in Jellyfin instead; with Emby, you type your Emby name and password for Seerr, and Vesty sends them once and doesn't keep the password); your TV's language; the country whose streaming platforms you see; what you search for; the titles you open, also from Stremio's lists of popular titles; the shows you watched in the last six months; the movies, shows and seasons you ask for; and the pictures shown</td><td role="cell">To show Discover, "More like this", what's coming up and titles you can ask for, with their pictures, which Seerr also provides, and to pass your requests to the server's owner</td></tr>
     <tr role="row"><td role="rowheader">Stremio, only if you turn on anything from it in Vesty or sign in to it</td><td role="cell">Your TV's IP address; which of its lists Vesty shows, such as popular or new titles; and which titles it needs pictures for, including those you're watching in Stremio. If you sign in, also the sign-in code and then your sign-in key, to read your list of add-ons and your Stremio library</td><td role="cell">To show its titles in Discover and on Home, your Continue Watching and your catalogs, with their pictures. Vesty only reads your Stremio account and changes nothing in it</td></tr>
     <tr role="row"><td role="rowheader">The add-ons in your Stremio account whose catalogs you turn on, and the servers their pictures are on</td><td role="cell">Your TV's IP address, and requests for those catalogs and pictures. Each add-on is asked at the address saved in your Stremio account, which can include your settings or a key for it</td><td role="cell">To show those catalogs on Home</td></tr>
-    <tr role="row"><td role="rowheader">Trakt, only if you sign in to it</td><td role="cell">Your TV's IP address; Vesty's name and version; the sign-in code and then your sign-in tokens (in the request, never in a link); requests for your watchlist and your next episodes, about once an hour while Vesty is in use; and which pictures it shows. Only if you turn it on, also the movies and episodes you mark as watched or unwatched in Vesty, by their public ids, and when; for each, Vesty first reads when you watched that title according to Trakt</td><td role="cell">To show your watchlist and your next episodes on Home, with their pictures, and, if you turn it on, to mark as watched in your Trakt history what you mark in Vesty. Vesty changes nothing else in your Trakt account</td></tr>
+    <tr role="row"><td role="rowheader">Trakt, only if you sign in to it (versions 0.3.50 and earlier can't, and send it nothing)</td><td role="cell">Your TV's IP address; Vesty's name and version; the sign-in code and then your sign-in tokens (in the request, never in a link); requests for your watchlist and your next episodes, about once an hour while Vesty is in use; and which pictures it shows. Only if you turn it on, also the movies and episodes you mark as watched or unwatched in Vesty, by their public ids, and when; for each, Vesty first reads when you watched that title according to Trakt</td><td role="cell">To show your watchlist and your next episodes on Home, with their pictures, and, if you turn it on, to mark as watched in your Trakt history what you mark in Vesty. Vesty changes nothing else in your Trakt account</td></tr>
     <tr role="row"><td role="rowheader">YouTube, only when you choose Trailer (from the version after 0.3.31)</td><td role="cell">Your TV's IP address and which trailer it plays, through YouTube's embedded player, which may also store its own cookies on the TV</td><td role="cell">To play the trailer</td></tr>
   </table>
   <p><strong>About Seerr.</strong> It is run by you or by your media server's owner, not by Vesty's
@@ -170,16 +170,17 @@
   Stremio, Vesty passes that title or those words to the Stremio app on the same TV. Signing out in
   Vesty deletes the sign-in key from your TV, but doesn't tell Stremio to cancel it. What Stremio
   receives is under <a href="https://www.stremio.com/privacy">its own privacy policy</a>.</p>
-  <p><strong>About Trakt.</strong> Vesty uses Trakt but is not endorsed or certified by Trakt. Vesty's developer
+  <p id="trakt"><strong>About Trakt.</strong> Vesty uses Trakt but is not endorsed or certified by Trakt. Versions 0.3.50 and
+  earlier don't connect to it: what this page says about Trakt is for the versions that let you sign in to it. Vesty's developer
   receives nothing from your Trakt account. Vesty finds out on your TV which of those titles you have, and doesn't
   tell Trakt what you watch in Plex, Jellyfin, Emby or Stremio, except what you mark as watched yourself in Vesty if you turn on
   marking it in Trakt too, which is off at first. Taking a mark off removes from Trakt only what Vesty added. After you turn it
   off or sign out, what was already marked stays in Trakt, and you can delete it there. Vesty asks
   Seerr about a title from Trakt only when you press Ask for it. To
   disconnect, sign out in Vesty's settings: it deletes what is on your TV and asks Trakt once to cancel the sign-in.
-  Trakt may accept the last token for up to 7 days more, but Vesty no longer has it.
   If that fails, for example without a connection, or if you uninstall Vesty without signing out, remove Vesty from the
-  connected apps in your Trakt settings. What Trakt keeps is under
+  connected apps in your Trakt settings. Once cancelled, the sign-in can't be renewed, but Trakt may accept its last
+  token until it expires, up to 7 days later. What Trakt keeps is under
   <a href="https://app.trakt.tv/privacy">its own privacy policy</a>, and Trakt is who can delete it.</p>
   <p><strong>About Netflix, Prime Video, HBO Max and Disney+.</strong> Vesty checks on your TV which of these
   apps are installed, to offer a button to go to them, and tells no one. If you press Search in Prime Video,
