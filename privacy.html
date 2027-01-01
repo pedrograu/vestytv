@@ -53,7 +53,7 @@
 <main>
   <div class="top"><a class="logo" href="./" aria-label="vesty.tv, home page"></a><button class="theme icon-button" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/><path class="sun" d="M12 7.8a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button></div>
   <h1>Privacy policy</h1>
-  <p class="updated">Last updated: 1 January 2027</p>
+  <p class="updated">Last updated: 2 January 2027</p>
 
   <p>Vesty is a home screen for Android TV and Google TV. It has no ads, no
   analytics, no crash reporting and no account of its own. Its developer receives no data from
@@ -76,9 +76,12 @@
     <li><strong>How often you open each app</strong>, to put your most used apps first.</li>
     <li><strong>The weather place</strong> you chose or that was guessed, and the last forecast.</li>
     <li><strong>If you connect Seerr</strong> (optional): its address, its sign-in session, encrypted
-      like the Plex token, and the titles and artwork in Discover.</li>
+      like the Plex token, and the titles and artwork in Discover. From version 0.3.53, also what Seerr
+      recommends for the last movies and shows you finished, for up to a month.
+      Disconnecting Seerr or changing user deletes it.</li>
     <li><strong>If you use Discover</strong> (optional): which titles you've watched or started in Plex,
-      with the date and their genres, to leave them out and to choose the For you row.</li>
+      with the date and their genres, to leave them out and to choose the For you row. From version 0.3.53, also
+      their names and whether you finished them.</li>
     <li><strong>If you sign in to Stremio</strong> (optional): its sign-in key, the list of your
       add-ons' catalogs with their addresses, the titles you're part way through, with your progress,
       which titles you've watched, and when, and the titles in the catalogs you turn on. All of it is
@@ -90,7 +93,9 @@
       recognize the ones you have, a list of the titles in your Plex libraries. If you also turn on marking as watched
       in Trakt, the movies and episodes you mark in Vesty from then on, and when, encrypted too, to send them and
       to be able to take back only those. If you turn on adding what you watch, when you turned it on, when each of your
-      servers was last read, and your server's own numbers for what you finished there since a day before that, encrypted too.</li>
+      servers was last read, and your server's own numbers for what you finished there since a day before that, encrypted too.
+      From version 0.3.53, also the titles Trakt relates to the last 50 whose details you opened, for up to a week,
+      encrypted too, and their artwork; and which shows from Trakt you remove from Continue Watching, and when.</li>
     <li><strong>If Vesty reads Stremio's Continue Watching from the TV</strong> (optional): your
       progress in each title of that list, and when Vesty noticed it.</li>
     <li><strong>With either, or with Stremio's lists of popular titles</strong>: the titles you remove
@@ -110,7 +115,7 @@
   When they are kept, also because your server ended the session, they are deleted the next time
   someone signs in to Plex, Jellyfin or Emby, unless it is with the same account: to know that, Vesty
   keeps its identifier.</p>
-  <p>Signing out of Trakt in Vesty deletes its tokens, the titles saved from your account and what Vesty
+  <p>Signing out of Trakt in Vesty deletes its tokens, the titles saved from your account, those related to what you opened, which shows you removed and what Vesty
   kept of your marks, also those not sent yet. Turning those marks off deletes what it kept of them too, and so does turning off adding what you watch. Signing out
   of Plex, Jellyfin or Emby does too, unless your Stremio sign-in is kept, as above, and then your Trakt sign-in
   follows the same rules.</p>
@@ -133,10 +138,10 @@
     <tr role="row"><td role="rowheader">Your home network, only on the page to connect Jellyfin or Emby</td><td role="cell">A question asking whether there is a server of that kind, with nothing about you</td><td role="cell">To offer the servers that answer, so you needn't type the address</td></tr>
     <tr role="row"><td role="rowheader">ipapi.co, only in version 0.3.31 and earlier</td><td role="cell">Your TV's IP address, from which it guesses your city. Not used if you set a place yourself</td><td role="cell">To pick a place for the weather</td></tr>
     <tr role="row"><td role="rowheader">Open-Meteo</td><td role="cell">The coordinates of the weather place, the place names you search for and, until you choose a place, the city your TV's time zone is named after</td><td role="cell">To show the forecast</td></tr>
-    <tr role="row"><td role="rowheader">The Seerr server you connect, if any</td><td role="cell">A Plex sign-in made only for it, which you approve at plex.tv/link and Vesty sends once and doesn't keep (with Jellyfin, you approve Seerr's own code in Jellyfin instead; with Emby, you type your Emby name and password for Seerr, and Vesty sends them once and doesn't keep the password); your TV's language; the country whose streaming platforms you see; what you search for; the titles you open, also from Stremio's lists of popular titles; the shows you watched in the last six months; the movies, shows and seasons you ask for; and the pictures shown</td><td role="cell">To show Discover, "More like this", what's coming up and titles you can ask for, with their pictures, which Seerr also provides, and to pass your requests to the server's owner</td></tr>
+    <tr role="row"><td role="rowheader">The Seerr server you connect, if any</td><td role="cell">A Plex sign-in made only for it, which you approve at plex.tv/link and Vesty sends once and doesn't keep (with Jellyfin, you approve Seerr's own code in Jellyfin instead; with Emby, you type your Emby name and password for Seerr, and Vesty sends them once and doesn't keep the password); your TV's language; the country whose streaming platforms you see; what you search for; the titles you open, also from Stremio's lists of popular titles; the shows you watched in the last six months; from version 0.3.53, the last movies and shows you finished in Plex, Jellyfin or Emby, up to 15 at a time; the movies, shows and seasons you ask for; and the pictures shown</td><td role="cell">To show Discover, "More like this", what's coming up and titles you can ask for, with their pictures, which Seerr also provides, and to pass your requests to the server's owner</td></tr>
     <tr role="row"><td role="rowheader">Stremio, only if you turn on anything from it in Vesty or sign in to it</td><td role="cell">Your TV's IP address; which of its lists Vesty shows, such as popular or new titles; and which titles it needs pictures for, including those you're watching in Stremio. If you sign in, also the sign-in code and then your sign-in key, to read your list of add-ons and your Stremio library</td><td role="cell">To show its titles in Discover and on Home, your Continue Watching and your catalogs, with their pictures. Vesty only reads your Stremio account and changes nothing in it</td></tr>
     <tr role="row"><td role="rowheader">The add-ons in your Stremio account whose catalogs you turn on, and the servers their pictures are on</td><td role="cell">Your TV's IP address, and requests for those catalogs and pictures. Each add-on is asked at the address saved in your Stremio account, which can include your settings or a key for it</td><td role="cell">To show those catalogs on Home</td></tr>
-    <tr role="row"><td role="rowheader">Trakt, only if you sign in to it (versions 0.3.50 and earlier can't, and send it nothing)</td><td role="cell">Your TV's IP address; Vesty's name and version; the sign-in code and then your sign-in tokens (in the request, never in a link); requests for your watchlist and your next episodes, about once an hour while Vesty is in use; and which pictures it shows. Only if you turn it on, also the movies and episodes you mark as watched or unwatched in Vesty, by their public ids, and when; for each, Vesty first reads when you watched that title according to Trakt. Only if you turn that on too, the same for the movies and episodes you finish, or mark as watched, in Plex, Jellyfin or Emby from then on, on any device</td><td role="cell">To show your watchlist and your next episodes on Home, with their pictures, and, if you turn it on, to add to your Trakt history what you mark in Vesty or what you watch. Vesty changes nothing else in your Trakt account</td></tr>
+    <tr role="row"><td role="rowheader">Trakt, only if you sign in to it (versions 0.3.50 and earlier can't, and send it nothing)</td><td role="cell">Your TV's IP address; Vesty's name and version; the sign-in code and then your sign-in tokens (in the request, never in a link); requests for your watchlist and your next episodes, about once an hour while Vesty is in use; from version 0.3.53, the public ids of the titles whose details you open, to read which ones are like them; and which pictures it shows. Only if you turn it on, also the movies and episodes you mark as watched or unwatched in Vesty, by their public ids, and when; for each, Vesty first reads when you watched that title according to Trakt. Only if you turn that on too, the same for the movies and episodes you finish, or mark as watched, in Plex, Jellyfin or Emby from then on, on any device</td><td role="cell">To show your watchlist and your next episodes on Home and, from version 0.3.53, "More like this", with their pictures, and, if you turn it on, to add to your Trakt history what you mark in Vesty or what you watch. Vesty changes nothing else in your Trakt account</td></tr>
     <tr role="row"><td role="rowheader">YouTube, only when you choose Trailer (from the version after 0.3.31)</td><td role="cell">Your TV's IP address and which trailer it plays, through YouTube's embedded player, which may also store its own cookies on the TV</td><td role="cell">To play the trailer</td></tr>
   </table>
   <p><strong>About Seerr.</strong> It is run by you or by your media server's owner, not by Vesty's
@@ -158,10 +163,14 @@
   with your name and password. Over HTTP, someone on the same network, or between you and that server, could read the
   password; Vesty says so before you type it. Vesty is an independent app, not affiliated with or endorsed by Emby. To cancel its sign-in
   by hand, remove Vesty in Emby's Dashboard → Devices.</p>
-  <p><strong>About Discover.</strong> Vesty chooses what each row shows on your TV, also For you, and
-  doesn't send what you've watched to do it. The lists of popular, new and highly rated titles it asks
-  Seerr and Stremio for don't depend on what you watch. The pictures do, as Vesty loads those of the
-  titles it shows.</p>
+  <p><strong>About Discover.</strong> Vesty chooses what each row shows on your TV, also For you. The lists
+  of popular, new and highly rated titles it asks Seerr and Stremio for don't depend on what you watch.
+  In versions 0.3.52 and earlier, Vesty doesn't send what you've watched to choose For you. In later versions, if you
+  connect Seerr, Vesty asks that Seerr what it recommends for the last movies and shows you finished in Plex,
+  Jellyfin or Emby. Whoever runs that Seerr could see which titles those are. To answer, Seerr passes each title to
+  TMDB, the movie database it uses, without your name. If you hide the For you row in Customise Discover, Vesty doesn't ask.
+  What you watch in Stremio isn't sent for this. Pictures also depend on what you watch, as Vesty loads those
+  of the titles it shows.</p>
   <p><strong>About Stremio.</strong> Vesty is an independent app, not affiliated with or endorsed by
   Stremio. Vesty's developer doesn't run the add-ons, and Vesty asks them only for lists of titles and
   pictures. Without a Stremio sign-in, or while your account can't be read, Continue Watching comes from
@@ -179,7 +188,13 @@
   mark as watched in Plex, Jellyfin or Emby, on any device, which Vesty reads from your server when you come back to it. What was there
   before you turn it on isn't sent. Taking a mark off removes from Trakt only what Vesty added when you marked it. After you turn either
   off or sign out, what was already added stays in Trakt, and you can delete it there. Vesty asks
-  Seerr about a title from Trakt only when you press Ask for it. To
+  Seerr about a title from your Trakt lists only when you press Ask for it.</p>
+  <p>From version 0.3.53, while you're signed in to Trakt, "More like this" comes from Trakt. So when you open the
+  details of a movie or show, Trakt learns which title it is, by its public ids, whether it is in your library, in Discover or
+  in your Trakt lists. Vesty asks without your sign-in, so the request doesn't say whose account it is, but Trakt sees your TV's
+  IP address. Vesty doesn't ask about the titles of your own Stremio catalogs. If you open a title from "More like this" and
+  have connected Seerr, Vesty asks that Seerr about it too. To stop this, sign out of Trakt in Vesty.</p>
+  <p>To
   disconnect, sign out in Vesty's settings: it deletes what is on your TV and asks Trakt once to cancel the sign-in.
   Once cancelled, it can't be renewed, but Trakt may accept its last token until it expires, up to 7 days later. Vesty can
   stay in your list of apps at Trakt until you remove it there: on Trakt's website, in Settings → Apps → Connected Community
